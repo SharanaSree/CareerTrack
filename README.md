@@ -1,229 +1,238 @@
 # CareerTrack — Job and Internship Management Platform
 
-A full-stack student career workspace built with **Flask**, **MySQL**, and a dark futuristic glassmorphism UI to organize job and internship applications, schedule interviews, and track career analytics in one place.
+A full-stack student career workspace built with **Python Flask, MySQL, HTML, CSS, and JavaScript**. CareerTrack helps students organize job and internship applications, schedule interviews, and track career progress through an interactive dashboard.
 
 ---
 
 ## Table of Contents
 
-1. [Project Overview](#1-project-overview)
-2. [Problem Statement](#2-problem-statement)
-3. [Project Objectives](#3-project-objectives)
-4. [Key Features](#4-key-features)
-5. [Technology Stack](#5-technology-stack)
-6. [Frontend Architecture](#6-frontend-architecture)
-7. [Backend Architecture](#7-backend-architecture)
-8. [System Architecture & Application Workflow](#8-system-architecture--application-workflow)
-9. [Database Structure & ER Diagram](#9-database-structure--er-diagram)
-10. [Installation Instructions](#10-installation-instructions)
-11. [Environment Configuration](#11-environment-configuration)
-12. [MySQL Database Setup](#12-mysql-database-setup)
-13. [Running the Application](#13-running-the-application)
-14. [API Overview](#14-api-overview)
-15. [Screenshots](#15-screenshots)
-16. [Security Considerations](#16-security-considerations)
-17. [Production Deployment Guide](#17-production-deployment-guide)
-18. [Future Enhancements](#18-future-enhancements)
+1. Project Overview
+2. Problem Statement
+3. Project Objectives
+4. Key Features
+5. Technology Stack
+6. Project Structure
+7. System Architecture
+8. Database Structure
+9. Installation Instructions
+10. Environment Configuration
+11. Running the Application
+12. API Overview
+13. Project Screenshots
+14. Security Considerations
+15. Production Deployment
+16. Future Enhancements
 
 ---
 
 ## 1. Project Overview
 
-**CareerTrack** is a full-stack web application designed specifically for college students and fresh graduates managing internship cohorts, campus placements, and off-campus job applications. Each student has an isolated, authenticated workspace backed by a relational MySQL database, real-time search and filtering, interactive calendar tracking, and SVG-based career analytics.
+**CareerTrack** is a full-stack web application designed for college students and fresh graduates managing internship opportunities, campus placements, and off-campus job applications.
 
----
+It provides an authenticated workspace backed by a MySQL database, allowing students to manage applications, track interview schedules, monitor progress, and view career analytics.
 
 ## 2. Problem Statement
 
-Students applying across multiple internship drives and full-time roles typically rely on scattered spreadsheets, browser bookmarks, and email threads. This leads to missed interview rounds, forgotten job posting links, outdated application statuses, and zero visibility into overall pipeline conversion.
+Students applying for multiple internships and full-time positions often rely on spreadsheets, browser bookmarks, and emails to manage their applications.
 
----
+This can result in:
+- Missing important interview dates.
+- Forgetting application details.
+- Losing track of application statuses.
+- Difficulty monitoring overall application progress.
+
+CareerTrack addresses these challenges through a centralized application management platform.
 
 ## 3. Project Objectives
 
-- Provide a centralized, user-isolated web workspace to log and manage job and internship applications.
-- Connect scheduled interviews directly to saved applications (or track standalone interview rounds).
-- Compute real-time pipeline KPIs, monthly submission trends, status distributions, and job-type breakdowns directly from MySQL.
-- Surface upcoming interviews, pending interview scheduling reminders, and calendar events automatically.
-- Enforce secure authentication, CSRF protection, parameterized SQL queries, and strict per-user data isolation.
-
----
+- Provide a centralized platform for managing job and internship applications.
+- Allow students to schedule and manage interviews.
+- Track application statuses and career progress.
+- Display application statistics and analytics.
+- Provide secure user authentication.
+- Store student information and application records in MySQL.
 
 ## 4. Key Features
 
-- **Student Authentication & Profile Management**: Registration with college/department metadata, secure password hashing, session-based login with optional "Remember me" persistence, logout, and profile editing.
-- **Application Management (Full CRUD)**: Create, view details, edit, and delete job/internship applications (`Internship`, `Full-Time`, `Co-op`, `Part-Time`) with status tracking (`Applied`, `Interview`, `Offer`, `Rejected`), posting URLs, and notes.
-- **Search & Multi-Criteria Filtering**: Debounced keyword search across company, role, type, and status, combined with status filter chips and job-type dropdowns.
-- **Interview Management (Full CRUD)**: Schedule interviews linked to an existing application or entered manually, edit round details/status (`Scheduled`, `Completed`, `Cancelled`), and view upcoming vs. all interviews.
-- **Real-Time Analytics & KPIs**:
-  - KPI cards for Total Applications, Interviews Scheduled, Offers Received, and Rejections.
-  - 6-month Applications Over Time SVG trend chart.
-  - Status Distribution semi-circular SVG arc gauge and active pipeline percentage.
-  - Applications by Job Type progress breakdown.
-- **Interactive Career Calendar**: Monthly calendar highlighting scheduled interviews and logged application dates with per-day event inspection.
-- **Pipeline Notifications & Career Tips**: Automatic alerts for upcoming interviews, applications in the `Interview` stage without a scheduled round, and received offers, plus curated student career tips.
-- **Responsive Glassmorphism UI**: Collapsible sidebar, mobile slide-out drawer, keyboard shortcut (`/`) for search, accessible modals, toast feedback, and empty/loading states.
+### Student Authentication
+- Student registration and login.
+- Secure password hashing.
+- Session-based authentication.
+- Profile management.
+- Logout functionality.
 
----
+### Application Management
+- Add new job and internship applications.
+- View application details.
+- Edit existing applications.
+- Delete applications.
+- Track application statuses.
+
+### Search and Filtering
+- Search applications using keywords.
+- Filter applications by status.
+- Filter applications by job type.
+
+### Interview Management
+- Schedule interviews.
+- Link interviews to existing applications.
+- Add standalone interviews.
+- Edit and delete interview records.
+- Track interview statuses.
+
+### Dashboard Analytics
+- Total applications.
+- Scheduled interviews.
+- Offers received.
+- Rejections.
+- Monthly application trends.
+- Application status distribution.
+- Job-type breakdown.
+
+### Interactive Career Calendar
+- View application dates.
+- Track scheduled interviews.
+- Inspect events by date.
+
+### Notifications and Career Tips
+- Upcoming interview notifications.
+- Application-related alerts.
+- Career tips for students.
+
+### Responsive Interface
+- Modern glassmorphism design.
+- Responsive dashboard.
+- Collapsible sidebar.
+- Interactive modals.
+- Toast notifications.
 
 ## 5. Technology Stack
 
 | Layer | Technology |
-| --- | --- |
-| **Backend** | Python, Flask `3.1.3`, Werkzeug `3.1.9`, Jinja2 `3.1.6` |
-| **Database** | MySQL (`mysql-connector-python 26.10.0`) |
-| **Configuration** | `python-dotenv 1.2.4` |
-| **Frontend** | HTML5, CSS3 (Custom Glassmorphism & Responsive Grid/Flex), Vanilla JavaScript (ES6+) |
-| **Icons & Fonts** | Lucide Icons, Google Fonts (`Inter`, `Plus Jakarta Sans`) |
-| **Production WSGI** | Gunicorn (Linux/Cloud), Waitress (Windows) |
+|---|---|
+| Frontend | HTML5, CSS3, JavaScript |
+| Backend | Python, Flask |
+| Database | MySQL |
+| Database Connector | MySQL Connector |
+| Authentication | Flask Sessions |
+| Password Security | Werkzeug |
+| Environment Configuration | Python Dotenv |
+| Icons | Lucide Icons |
+| Fonts | Google Fonts |
+| Production Server | Gunicorn, Waitress |
 
----
-
-## 6. Frontend Architecture
-
-```text
-templates/
-├── index.html          # Public landing page (Hero, About, Features, How It Works, CTA, Footer)
-├── login.html          # Student sign-in page with CSRF token & flash feedback
-├── register.html       # Student registration page with CSRF token, flash feedback & strength meter
-└── dashboard.html      # Authenticated student workspace shell, modals, charts & calendar
-
-static/
-├── css/
-│   ├── style.css       # Shared theme tokens, typography, buttons, and landing page styles
-│   ├── auth.css        # Glassmorphism authentication card, validation states & flash alerts
-│   └── dashboard.css   # Collapsible sidebar, KPI cards, SVG charts, calendar, tables & modals
-└── js/
-    ├── auth.js         # Client-side form validation, password visibility toggle & strength meter
-    └── dashboard.js    # State management, CSRF-authenticated fetch wrapper, CRUD modals & SVG rendering
-```
-
-- **State & Rendering**: `static/js/dashboard.js` maintains `DashboardState` and syncs all KPIs, SVG charts, calendar markers, notifications, company summaries, and tables via `/api/dashboard-data` and `/api/applications`.
-- **XSS Prevention**: Dynamic HTML rendering escapes user-supplied fields through `escapeHtml()` before DOM insertion.
-
----
-
-## 7. Backend Architecture
+## 6. Project Structure
 
 ```text
-careerTraker/
-├── app.py              # Flask application, security config, DB helper, page routes & JSON REST APIs
-├── wsgi.py             # WSGI entry point exposing `app` for Gunicorn / Waitress
-├── Procfile            # Process command for PaaS deployment (Render / Railway / Heroku)
-├── requirements.txt    # Pinned Python dependencies + WSGI servers
-├── .env.example        # Environment variable template (no real secrets)
-├── .gitignore          # Excludes .env, venv/, __pycache__/, IDE files & logs
-└── database/
-    └── schema.sql      # Non-destructive MySQL database & table creation script
+CareerTrack/
+│
+├── app.py
+├── wsgi.py
+├── Procfile
+├── requirements.txt
+├── .env.example
+├── .gitignore
+├── README.md
+│
+├── database/
+│   └── schema.sql
+│
+├── templates/
+│   ├── index.html
+│   ├── login.html
+│   ├── register.html
+│   └── dashboard.html
+│
+├── static/
+│   ├── css/
+│   │   ├── style.css
+│   │   ├── auth.css
+│   │   └── dashboard.css
+│   │
+│   └── js/
+│       ├── auth.js
+│       └── dashboard.js
+│
+└── screenshots/
+    ├── dashboard.png
+    ├── landing.png
+    ├── login.png
+    └── module.png
 ```
 
-- **Request Lifecycle**:
-  - `login_required` protects `/test-db`, `/dashboard`, and all `/api/*` endpoints (redirecting page requests to `/login` and returning `401` JSON for API calls).
-  - `verify_csrf_token()` and `@csrf_protected` validate per-session CSRF tokens using constant-time comparison (`hmac.compare_digest`).
-  - `get_db_connection()` opens scoped MySQL connections from environment variables with connection timeouts and optional TLS CA support (`DB_SSL_CA`), closing cursors and connections in `finally` blocks and rolling back failed transactions.
+## 7. System Architecture
 
----
+CareerTrack follows a client-server architecture.
 
-## 8. System Architecture & Application Workflow
-
-### System Architecture Diagram
-
-```mermaid
-flowchart TB
-    Browser["Student Browser (HTML5 / CSS3 / Vanilla JS)"]
-    Proxy["Reverse Proxy / HTTPS Load Balancer (Production)"]
-    WSGI["WSGI Server (Gunicorn / Waitress)"]
-    Flask["Flask Application (app.py)"]
-    Auth["Session & Security Layer (CSRF, HttpOnly Cookies, ProxyFix)"]
-    API["REST API & Aggregation (/api/dashboard-data, /api/applications, /api/interviews, /api/profile)"]
-    MySQL[("MySQL Database (careertrack)")]
-
-    Browser -->|"HTTPS / HTTP Requests + X-CSRF-Token"| Proxy
-    Proxy -->|"Forwarded Headers"| WSGI
-    WSGI --> Flask
-    Flask --> Auth
-    Auth --> API
-    API -->|"Parameterized SQL (mysql-connector-python)"| MySQL
-```
+1. The user interacts with the frontend through a web browser.
+2. Flask handles incoming requests and application logic.
+3. Authentication and security checks are performed.
+4. Flask communicates with MySQL using MySQL Connector.
+5. Database results are returned to the frontend.
+6. JavaScript updates the dashboard dynamically.
 
 ### Application Workflow
 
-1. **Public Entry & Registration**:
-   - Visitor lands on `/` (`index.html`), navigates to `/register` (`register.html`), and submits registration details with a session CSRF token.
-   - `auth.js` validates fields and password strength client-side; `app.py` validates lengths, email format, password match/length, hashes the password via `werkzeug.security.generate_password_hash`, checks for duplicate email, and inserts into `users`.
-2. **Authentication & Session Establishment**:
-   - Student submits `/login` (`login.html`) with CSRF token and optional `remember_me`.
-   - `app.py` verifies `password_hash` via `check_password_hash`, clears any prior session to prevent session fixation, sets `user_id`, `user_name`, `session.permanent`, and rotates `csrf_token`.
-3. **Dashboard Synchronization**:
-   - `/dashboard` renders `dashboard.html` with the student profile and CSRF meta tag.
-   - `dashboard.js` calls `GET /api/dashboard-data`, which fetches user-scoped `applications`, `interviews`, computed KPIs, 6-month analytics, status distribution, job-type breakdown, and derived notifications.
-4. **CRUD & Filtering**:
-   - Creating, editing, or deleting applications/interviews or updating profile sends JSON with `X-CSRF-Token` to `/api/applications`, `/api/interviews`, or `/api/profile`.
-   - Every query scopes `WHERE user_id = %s` and verifies record ownership before updating or deleting.
-   - Searching or filtering calls `GET /api/applications?search=...&status=...&job_type=...` using parameterized SQL `LIKE` and enum filters.
-5. **Logout**:
-   - `/logout` clears the server session cookie and redirects to `/login`.
+1. A student visits the landing page.
+2. The student registers an account.
+3. The student logs in.
+4. The dashboard loads the student's information.
+5. The student manages applications and interviews.
+6. Dashboard analytics update using database information.
 
----
+## 8. Database Structure
 
-## 9. Database Structure & ER Diagram
+CareerTrack uses a MySQL database named `careertrack`.
 
-### Entity-Relationship (ER) Diagram
+It contains three main tables:
 
-```mermaid
-erDiagram
-    USERS ||--o{ APPLICATIONS : "owns (ON DELETE CASCADE)"
-    USERS ||--o{ INTERVIEWS : "owns (ON DELETE CASCADE)"
-    APPLICATIONS ||--o{ INTERVIEWS : "linked_to (ON DELETE CASCADE)"
+### Users
 
-    USERS {
-        int id PK
-        varchar(100) full_name
-        varchar(100) email UK
-        varchar(150) college_name
-        varchar(100) department
-        varchar(255) password_hash
-        timestamp created_at
-    }
+Stores student account information.
 
-    APPLICATIONS {
-        int id PK
-        int user_id FK
-        varchar(150) company_name
-        varchar(150) job_role
-        enum job_type
-        date application_date
-        enum application_status
-        text job_description
-        varchar(500) job_link
-        timestamp created_at
-        timestamp updated_at
-    }
+- id
+- full_name
+- email
+- college_name
+- department
+- password_hash
+- created_at
 
-    INTERVIEWS {
-        int id PK
-        int user_id FK
-        int application_id FK
-        varchar(150) company_name
-        varchar(150) job_role
-        date interview_date
-        time interview_time
-        varchar(80) interview_type
-        enum interview_status
-        text notes
-        timestamp created_at
-    }
-```
+### Applications
 
-### Table Details
+Stores job and internship application details.
 
-- **`users`**: Stores student accounts (`email` has a `UNIQUE` index; `password_hash` stores salted Werkzeug hashes).
-- **`applications`**: Stores job/internship applications scoped by `user_id` (`FK -> users.id`, `ON DELETE CASCADE`). Indexed on `(user_id, application_date)`, `(user_id, application_status)`, and `(user_id, job_type)`.
-- **`interviews`**: Stores scheduled, completed, or cancelled interviews scoped by `user_id` (`FK -> users.id`, `ON DELETE CASCADE`) with optional `application_id` (`FK -> applications.id`, `ON DELETE CASCADE`). Indexed on `(user_id, interview_date, interview_time)` and `(application_id)`.
+- id
+- user_id
+- company_name
+- job_role
+- job_type
+- application_date
+- application_status
+- job_description
+- job_link
+- created_at
+- updated_at
 
----
+### Interviews
 
-## 10. Installation Instructions
+Stores interview scheduling information.
+
+- id
+- user_id
+- application_id
+- company_name
+- job_role
+- interview_date
+- interview_time
+- interview_type
+- interview_status
+- notes
+- created_at
+
+The database uses foreign keys to maintain relationships between users, applications, and interviews.
+
+## 9. Installation Instructions
 
 ### Step 1: Clone the repository
 
@@ -232,18 +241,20 @@ git clone https://github.com/SharanaSree/CareerTrack.git
 cd CareerTrack
 ```
 
-### Step 2: Create and activate a virtual environment
+### Step 2: Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-**Windows (PowerShell):**
+Activate it on Windows PowerShell:
+
 ```powershell
 .\venv\Scripts\Activate.ps1
 ```
 
-**macOS / Linux:**
+For macOS/Linux:
+
 ```bash
 source venv/bin/activate
 ```
@@ -256,16 +267,28 @@ pip install -r requirements.txt
 
 ### Step 4: Configure environment variables
 
-Create a `.env` file in the project's root directory using `.env.example` as a reference.
+Create a `.env` file using `.env.example` as a reference.
 
-Update the configuration with your local MySQL credentials and a secure Flask secret key.
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+macOS/Linux:
+
+```bash
+cp .env.example .env
+```
+
+Update your local MySQL credentials and Flask secret key in `.env`.
 
 ### Step 5: Set up the MySQL database
 
 1. Open MySQL Workbench.
-2. Create a database named `careertrack`.
-3. Execute the SQL commands from `database/schema.sql`.
-4. Verify that the required tables have been created.
+2. Connect to your MySQL server.
+3. Execute the SQL commands in `database/schema.sql`.
+4. Verify that the `careertrack` database and required tables exist.
 
 ### Step 6: Run the application
 
@@ -279,60 +302,38 @@ Open your browser and visit:
 http://127.0.0.1:5000
 ```
 
-**Note:** Make sure MySQL Server is running before starting the Flask application.
+**Note:** Ensure that your MySQL server is running before starting the Flask application.
 
-## 11. Environment Configuration
+## 10. Environment Configuration
 
-Copy `.env.example` to `.env` and fill in your local or production values (never commit `.env`):
+CareerTrack uses environment variables to manage application settings and database credentials.
 
-```bash
-# Windows (PowerShell)
-Copy-Item .env.example .env
+Important variables:
 
-# macOS / Linux
-cp .env.example .env
-```
+| Variable | Purpose |
+|---|---|
+| SECRET_KEY | Flask session security |
+| FLASK_ENV | Application environment |
+| APP_ENV | Alternative application environment setting |
+| FLASK_DEBUG | Enables or disables debug mode |
+| FLASK_HOST | Flask host address |
+| PORT | Application port |
+| FLASK_PORT | Alternative port setting |
+| SESSION_COOKIE_SECURE | Secure session cookie setting |
+| SESSION_COOKIE_SAMESITE | SameSite cookie policy |
+| SESSION_LIFETIME_DAYS | Session lifetime |
+| TRUST_PROXY | Reverse proxy configuration |
+| DB_HOST | MySQL server address |
+| DB_PORT | MySQL server port |
+| DB_NAME | Database name |
+| DB_USER | MySQL username |
+| DB_PASSWORD | MySQL password |
+| DB_CONNECT_TIMEOUT | Database connection timeout |
+| DB_SSL_CA | Optional database SSL certificate |
 
-Generate a strong `SECRET_KEY`:
+**Security:** Never upload your actual `.env` file or database credentials to GitHub. Only `.env.example` should be shared.
 
-```bash
-python -c "import secrets; print(secrets.token_hex(32))"
-```
-
-| Variable | Purpose | Local Default / Example |
-| --- | --- | --- |
-| `SECRET_KEY` | Flask session signing key (**required**) | 64-char hex string |
-| `FLASK_ENV` | `development` or `production` | `development` |
-| `FLASK_DEBUG` | Enable Flask debugger in dev only | `false` |
-| `FLASK_HOST` | Host interface for `python app.py` | `127.0.0.1` |
-| `PORT` | Server listening port | `5000` |
-| `SESSION_COOKIE_SECURE` | Send session cookie over HTTPS only | `false` (dev) / `true` (prod) |
-| `SESSION_COOKIE_SAMESITE` | SameSite cookie policy | `Lax` |
-| `SESSION_LIFETIME_DAYS` | Persistent session duration when Remember Me is checked | `7` |
-| `TRUST_PROXY` | Enable Werkzeug `ProxyFix` behind reverse proxies | `false` (dev) / `true` (prod) |
-| `DB_HOST` | MySQL server hostname | `localhost` |
-| `DB_PORT` | MySQL server port | `3306` |
-| `DB_NAME` | MySQL database name | `careertrack` |
-| `DB_USER` | MySQL username (**required**) | `your_mysql_user` |
-| `DB_PASSWORD` | MySQL password (**required**) | `your_mysql_password` |
-| `DB_CONNECT_TIMEOUT` | Connection timeout in seconds | `10` |
-| `DB_SSL_CA` | Optional path to MySQL SSL CA certificate | *(empty locally)* |
-
----
-
-## 12. MySQL Database Setup
-
-Ensure MySQL 8+ is running, then execute the provided schema file:
-
-```bash
-mysql -u root -p < database/schema.sql
-```
-
-This creates the `careertrack` database (if missing) and the `users`, `applications`, and `interviews` tables with all indexes and foreign keys without dropping existing data.
-
----
-
-## 13. Running the Application
+## 11. Running the Application
 
 ### Development Mode
 
@@ -340,126 +341,127 @@ This creates the `careertrack` database (if missing) and the `users`, `applicati
 python app.py
 ```
 
-Visit `http://127.0.0.1:5000` in your browser.
+### Production Mode
 
-### Production WSGI Mode
+Linux/Cloud:
 
-- **Linux / Cloud**:
-  ```bash
-  gunicorn wsgi:app --bind 0.0.0.0:5000 --workers 2 --threads 4
-  ```
-- **Windows**:
-  ```bash
-  waitress-serve --host=127.0.0.1 --port=5000 wsgi:app
-  ```
+```bash
+gunicorn wsgi:app --bind 0.0.0.0:5000 --workers 2 --threads 4
+```
 
----
+Windows:
 
-## 14. API Overview
+```bash
+waitress-serve --host=127.0.0.1 --port=5000 wsgi:app
+```
 
-### Page & Utility Routes
+## 12. API Overview
 
-| Method | Endpoint | Auth | Description |
-| --- | --- | --- | --- |
-| `GET` | `/` | Public | Landing page |
-| `GET` | `/health` | Public | Health check (`{"status": "ok"}`) |
-| `GET`, `POST` | `/register` | Public | Student registration (CSRF-protected) |
-| `GET`, `POST` | `/login` | Public | Student login (CSRF-protected) |
-| `GET` | `/logout` | Session | Clears session and redirects to `/login` |
-| `GET` | `/dashboard` | Required | Renders student dashboard |
-| `GET` | `/test-db` | Required | Verifies MySQL connectivity |
-
-### Authenticated JSON APIs
-
-All mutating API requests (`POST`, `PUT`, `DELETE`) require the `X-CSRF-Token` header matching the session token.
+### Page and Utility Routes
 
 | Method | Endpoint | Description |
-| --- | --- | --- |
-| `GET` | `/api/dashboard-data` | Aggregated profile, KPIs, analytics, filtered applications, interviews, upcoming interviews, and notifications |
-| `GET` | `/api/applications` | List applications with optional `search`, `status`, and `job_type` query parameters |
-| `POST` | `/api/applications` | Create a new application |
-| `PUT` | `/api/applications/<app_id>` | Update an owned application |
-| `DELETE` | `/api/applications/<app_id>` | Delete an owned application (cascades linked interviews) |
-| `GET` | `/api/interviews` | List all user interviews |
-| `POST` | `/api/interviews` | Schedule a new interview (linked or standalone) |
-| `PUT` | `/api/interviews/<interview_id>` | Update an owned interview |
-| `DELETE` | `/api/interviews/<interview_id>` | Delete an owned interview |
-| `GET` | `/api/profile` | Fetch current student profile |
-| `PUT` | `/api/profile` | Update `full_name`, `college_name`, and `department` |
+|---|---|---|
+| GET | `/` | Landing page |
+| GET | `/health` | Health check |
+| GET, POST | `/register` | Student registration |
+| GET, POST | `/login` | Student login |
+| GET | `/logout` | Logout |
+| GET | `/dashboard` | Student dashboard |
+| GET | `/test-db` | Database connectivity check |
 
----
+### Application APIs
 
-## 15. Screenshots
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/applications` | Retrieve applications |
+| POST | `/api/applications` | Create application |
+| PUT | `/api/applications/<app_id>` | Update application |
+| DELETE | `/api/applications/<app_id>` | Delete application |
 
-> Replace these placeholders with actual captured screenshots before publishing your portfolio or repository showcase.
+### Interview APIs
 
-| View | Placeholder |
-| --- | --- |
-| **Landing Page** | `[Screenshot Placeholder — Hero & Feature Overview (templates/index.html)]` |
-| **Login & Registration** | `[Screenshot Placeholder — Glassmorphism Auth Cards (templates/login.html, register.html)]` |
-| **Student Dashboard** | `[Screenshot Placeholder — KPIs, SVG Analytics, Applications Table & Calendar (templates/dashboard.html)]` |
-| **Add / Edit Modals** | `[Screenshot Placeholder — Application & Interview CRUD Modals]` |
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/interviews` | Retrieve interviews |
+| POST | `/api/interviews` | Create interview |
+| PUT | `/api/interviews/<interview_id>` | Update interview |
+| DELETE | `/api/interviews/<interview_id>` | Delete interview |
 
----
+### Dashboard and Profile APIs
 
-## 16. Security Considerations
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/dashboard-data` | Retrieve dashboard information |
+| GET | `/api/profile` | Retrieve student profile |
+| PUT | `/api/profile` | Update student profile |
 
-- **Password Hashing**: Uses Werkzeug's salted `generate_password_hash` and constant-time `check_password_hash`.
-- **CSRF Protection**: Per-session cryptographic tokens (`secrets.token_hex(32)`) verified via `hmac.compare_digest` on `/login`, `/register`, and all mutating `/api/*` endpoints.
-- **Session Hardening**: Clears session and rotates CSRF token on login to prevent session fixation; configures `HttpOnly`, `SameSite=Lax`, and environment-controlled `Secure` cookies.
-- **SQL Injection Prevention**: All queries use parameterized placeholders (`%s`) with `mysql-connector-python`.
-- **User Data Isolation**: Every `SELECT`, `UPDATE`, and `DELETE` on `applications`, `interviews`, and `users` is scoped to `session["user_id"]`.
-- **Input Validation & XSS Mitigation**: Server-side enum, date, time, URL scheme (`http://` / `https://`), and length checks; frontend `escapeHtml()` sanitization.
-- **HTTP Security Headers**: Sets `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, and `Strict-Transport-Security` when HTTPS cookies are enabled.
-- **Secret Management**: Zero hardcoded credentials; all secrets loaded via environment variables (`.env` excluded by `.gitignore`).
+Mutating API requests require a valid CSRF token.
 
----
-
-## 17. Production Deployment Guide
-
-> **Important Database Note**: A cloud-hosted Flask deployment (such as Render, Railway, or Fly.io) **cannot connect directly to `localhost` MySQL** running on your personal computer. You must provision a cloud-accessible MySQL database (e.g., **Aiven for MySQL**, **Railway MySQL**, **Amazon RDS**, or **Azure Database for MySQL**) and run `database/schema.sql` against it.
-
-### Recommended Platform: Render (or Railway) + Managed MySQL
-
-1. **Provision a Managed MySQL Database**:
-   - Create a MySQL 8 database on Aiven, Railway, or RDS.
-   - Run `database/schema.sql` against the managed database to create `users`, `applications`, and `interviews`.
-   - Note the host, port, database name, username, password, and SSL CA certificate (if required).
-2. **Deploy the Flask Web Service (Render example)**:
-   - Push your repository to GitHub (verifying `.env` is ignored and not committed).
-   - Create a new **Web Service** on Render connected to the repository.
-   - **Build Command**: `pip install -r requirements.txt`
-   - **Start Command**: `gunicorn wsgi:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60` (also defined in `Procfile`).
-   - **Health Check Path**: `/health`
-3. **Configure Production Environment Variables** in your hosting dashboard:
-   - `SECRET_KEY` = strong random 64-char hex string
-   - `FLASK_ENV` = `production`
-   - `FLASK_DEBUG` = `false`
-   - `SESSION_COOKIE_SECURE` = `true`
-   - `TRUST_PROXY` = `true`
-   - `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` = managed MySQL credentials
-   - `DB_SSL_CA` = path to CA cert if required by your MySQL provider
-
----
-
-## 18. Future Enhancements
-
-- Password reset via email verification tokens.
-- Export applications and interview schedules to CSV / ICS calendar files.
-- Automated email or browser reminder notifications before scheduled interviews.
-- Resume version attachment tracking per application.
-
-
-## Project Screenshots
+## 13. Project Screenshots
 
 ### 1. Student Dashboard
+
 ![CareerTrack Dashboard](screenshots/dashboard.png)
 
 ### 2. Landing Page
+
 ![CareerTrack Landing Page](screenshots/landing.png)
 
 ### 3. Login Page
+
 ![CareerTrack Login Page](screenshots/login.png)
 
 ### 4. Module
+
 ![CareerTrack Module](screenshots/module.png)
+
+## 14. Security Considerations
+
+CareerTrack implements several security measures:
+
+- Password hashing using Werkzeug.
+- Session-based authentication.
+- CSRF protection.
+- Parameterized SQL queries.
+- User-specific data access.
+- Server-side input validation.
+- HTML escaping to reduce XSS risks.
+- Environment-based secret management.
+- Secure session cookie configuration.
+
+## 15. Production Deployment
+
+CareerTrack can be deployed using a production WSGI server such as Gunicorn or Waitress.
+
+For cloud deployment:
+
+1. Push the project to GitHub.
+2. Provision a cloud-accessible MySQL database.
+3. Execute `database/schema.sql` on the cloud database.
+4. Configure production environment variables.
+5. Install dependencies using `requirements.txt`.
+6. Start the application using the production WSGI server.
+7. Configure HTTPS and secure session cookies.
+
+**Important:** A cloud-hosted application cannot directly access a MySQL database running on your personal computer through `localhost`. Use a managed cloud database for production deployment.
+
+## 16. Future Enhancements
+
+- Password reset through email verification.
+- Application and interview calendar exports.
+- Automated interview reminders.
+- Resume attachment tracking.
+- Additional career analytics.
+- Further dashboard improvements.
+
+---
+
+## Project Information
+
+**Project Name:** CareerTrack
+
+**Project Type:** Full-Stack Web Application
+
+**Primary Technologies:** Python, Flask, MySQL, HTML, CSS, JavaScript
+
+**GitHub Repository:** https://github.com/SharanaSree/CareerTrack
