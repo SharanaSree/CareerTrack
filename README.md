@@ -225,23 +225,61 @@ erDiagram
 
 ## 10. Installation Instructions
 
+### Step 1: Clone the repository
+
 ```bash
-# 1. Clone the repository
-git clone <your-repository-url>
-cd careerTraker
+git clone https://github.com/SharanaSree/CareerTrack.git
+cd CareerTrack
+```
 
-# 2. Create and activate a virtual environment
+### Step 2: Create and activate a virtual environment
+
+```bash
 python -m venv venv
-# Windows (PowerShell):
-.\venv\Scripts\Activate.ps1
-# macOS / Linux:
-source venv/bin/activate
+```
 
-# 3. Install dependencies
+**Windows (PowerShell):**
+```powershell
+.\venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+```bash
+source venv/bin/activate
+```
+
+### Step 3: Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
----
+### Step 4: Configure environment variables
+
+Create a `.env` file in the project's root directory using `.env.example` as a reference.
+
+Update the configuration with your local MySQL credentials and a secure Flask secret key.
+
+### Step 5: Set up the MySQL database
+
+1. Open MySQL Workbench.
+2. Create a database named `careertrack`.
+3. Execute the SQL commands from `database/schema.sql`.
+4. Verify that the required tables have been created.
+
+### Step 6: Run the application
+
+```bash
+python app.py
+```
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+**Note:** Make sure MySQL Server is running before starting the Flask application.
 
 ## 11. Environment Configuration
 
