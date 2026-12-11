@@ -1,0 +1,590 @@
+/* ==========================================================================
+   CareerTrack — Authentication Pages Stylesheet (Login & Registration)
+   Inherits color tokens, fonts, buttons, and glows from style.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. AUTHENTICATION PAGE SHELL & AMBIENT BACKGROUND
+   -------------------------------------------------------------------------- */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: var(--bg-primary);
+    overflow-x: clip;
+}
+
+/* Subtle futuristic dot/grid backdrop behind the auth card */
+.auth-backdrop {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+        radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.14), transparent 55%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 48px 48px, 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 45%, #000 35%, transparent 100%);
+}
+
+/* Ambient purple & electric-blue glow orbs */
+.auth-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.auth-glow-purple {
+    width: 440px;
+    height: 440px;
+    top: -120px;
+    left: -100px;
+    background: rgba(139, 92, 246, 0.24);
+}
+
+.auth-glow-blue {
+    width: 460px;
+    height: 460px;
+    bottom: -140px;
+    right: -100px;
+    background: rgba(59, 130, 246, 0.22);
+}
+
+/* --------------------------------------------------------------------------
+   2. MINIMAL TOP NAVIGATION BAR
+   -------------------------------------------------------------------------- */
+.auth-header {
+    position: relative;
+    z-index: 10;
+    background: var(--bg-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.auth-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 72px;
+    gap: 1rem;
+}
+
+.auth-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. CENTERED GLASSMORPHISM AUTH CARD
+   -------------------------------------------------------------------------- */
+.auth-main {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.25rem 3.5rem;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 460px;
+    animation: fadeUp 0.65s ease-out both;
+}
+
+.auth-container-wide {
+    max-width: 580px;
+}
+
+.auth-card {
+    position: relative;
+    background: rgba(14, 19, 41, 0.82);
+    border: 1px solid rgba(168, 85, 247, 0.26);
+    border-radius: var(--radius-lg);
+    padding: 2.4rem 2.2rem;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    box-shadow:
+        0 28px 70px rgba(2, 6, 23, 0.75),
+        0 0 40px rgba(139, 92, 246, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle top gradient highlight line on the glass card */
+.auth-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.7), rgba(56, 189, 248, 0.7), transparent);
+    pointer-events: none;
+}
+
+.auth-card-header {
+    text-align: center;
+    margin-bottom: 1.9rem;
+}
+
+.auth-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #E2E8F0;
+    background: rgba(139, 92, 246, 0.14);
+    border: 1px solid rgba(168, 85, 247, 0.32);
+    margin-bottom: 1rem;
+}
+
+.auth-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3.2vw, 2.15rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.55rem;
+}
+
+.auth-subtitle {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+}
+
+/* --------------------------------------------------------------------------
+   4. FORM LAYOUT & INPUT FIELDS
+   -------------------------------------------------------------------------- */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+}
+
+.form-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #E2E8F0;
+}
+
+.required-mark {
+    color: var(--accent-cyan);
+    margin-left: 2px;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 0.95rem;
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: color var(--transition-smooth);
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.8rem 1rem 0.8rem 2.7rem;
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    color: var(--text-primary);
+    background: rgba(8, 11, 24, 0.68);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 12px;
+    transition:
+        border-color var(--transition-smooth),
+        box-shadow var(--transition-smooth),
+        background var(--transition-smooth);
+}
+
+/* Extra right padding when the Show/Hide password button is present */
+.form-input-password {
+    padding-right: 2.9rem;
+}
+
+.form-input::placeholder {
+    color: var(--text-muted);
+}
+
+.form-input:hover {
+    border-color: rgba(148, 163, 184, 0.34);
+}
+
+.form-input:focus {
+    outline: none;
+    background: rgba(10, 14, 32, 0.9);
+    border-color: rgba(139, 92, 246, 0.78);
+    box-shadow:
+        0 0 0 3px rgba(139, 92, 246, 0.2),
+        0 0 18px rgba(56, 189, 248, 0.14);
+}
+
+.input-wrapper:focus-within .input-icon {
+    color: var(--accent-cyan);
+}
+
+/* Prevent browser autofill from overriding the dark input surface */
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:hover,
+.form-input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text-primary);
+    -webkit-box-shadow: 0 0 0 1000px #0B0F22 inset;
+    transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Show / Hide Password Button */
+.password-toggle {
+    position: absolute;
+    right: 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color var(--transition-smooth), background var(--transition-smooth);
+}
+
+.password-toggle:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.password-toggle .icon-eye-off {
+    display: none;
+}
+
+.password-toggle[aria-pressed="true"] .icon-eye {
+    display: none;
+}
+
+.password-toggle[aria-pressed="true"] .icon-eye-off {
+    display: block;
+}
+
+/* --------------------------------------------------------------------------
+   5. VALIDATION & PASSWORD STRENGTH INDICATOR
+   -------------------------------------------------------------------------- */
+.form-input.is-invalid {
+    border-color: rgba(248, 113, 113, 0.8);
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);
+}
+
+.form-input.is-valid {
+    border-color: rgba(52, 211, 153, 0.65);
+}
+
+.field-error {
+    min-height: 1.1em;
+    font-size: 0.8rem;
+    color: #FCA5A5;
+    line-height: 1.35;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+.field-success {
+    font-size: 0.8rem;
+    color: #6EE7B7;
+    line-height: 1.35;
+}
+
+.field-success:empty {
+    display: none;
+}
+
+/* Password Strength Meter */
+.strength-meter {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+}
+
+.strength-bars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.4rem;
+}
+
+.strength-bar {
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.16);
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.strength-meter[data-strength="1"] .strength-bar:nth-child(1) {
+    background: #F87171;
+    box-shadow: 0 0 8px rgba(248, 113, 113, 0.45);
+}
+
+.strength-meter[data-strength="2"] .strength-bar:nth-child(-n+2) {
+    background: #FBBF24;
+    box-shadow: 0 0 8px rgba(251, 191, 36, 0.4);
+}
+
+.strength-meter[data-strength="3"] .strength-bar:nth-child(-n+3) {
+    background: #38BDF8;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+}
+
+.strength-meter[data-strength="4"] .strength-bar {
+    background: #34D399;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.45);
+}
+
+.strength-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+}
+
+.strength-label {
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.strength-meter[data-strength="1"] .strength-label { color: #FCA5A5; }
+.strength-meter[data-strength="2"] .strength-label { color: #FCD34D; }
+.strength-meter[data-strength="3"] .strength-label { color: #7DD3FC; }
+.strength-meter[data-strength="4"] .strength-label { color: #6EE7B7; }
+
+.strength-hint {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. CHECKBOXES, LINKS & SUBMIT BUTTON
+   -------------------------------------------------------------------------- */
+.form-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.1rem;
+}
+
+.checkbox-label {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    user-select: none;
+}
+
+.checkbox-input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    border-radius: 5px;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    background: rgba(8, 11, 24, 0.75);
+    cursor: pointer;
+    position: relative;
+    transition:
+        background var(--transition-smooth),
+        border-color var(--transition-smooth),
+        box-shadow var(--transition-smooth);
+}
+
+.checkbox-input:hover {
+    border-color: var(--accent-purple);
+}
+
+.checkbox-input:checked {
+    background: var(--gradient-primary);
+    border-color: transparent;
+    box-shadow: 0 0 12px rgba(139, 92, 246, 0.4);
+}
+
+.checkbox-input:checked::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    width: 5px;
+    height: 9px;
+    border: solid #FFFFFF;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.checkbox-input.is-invalid {
+    border-color: rgba(248, 113, 113, 0.85);
+    box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.16);
+}
+
+.auth-link {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--accent-cyan);
+    transition: color var(--transition-smooth);
+}
+
+.auth-link:hover {
+    color: #C084FC;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.auth-submit {
+    width: 100%;
+    margin-top: 0.35rem;
+}
+
+/* Inline Notice Banner (e.g., Forgot Password notice or form status) */
+.auth-notice {
+    padding: 0.75rem 0.95rem;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    line-height: 1.45;
+    color: #BAE6FD;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.auth-notice[hidden] {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   7. CARD FOOTER & PAGE FOOTER
+   -------------------------------------------------------------------------- */
+.auth-card-footer {
+    margin-top: 1.6rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.auth-home-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    transition: color var(--transition-smooth);
+}
+
+.auth-home-link:hover {
+    color: var(--text-primary);
+}
+
+.auth-footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border-subtle);
+    padding: 1.25rem 0;
+    text-align: center;
+    font-size: 0.83rem;
+    color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   8. RESPONSIVE ADJUSTMENTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+    .auth-main {
+        padding: 2rem 1rem 2.5rem;
+    }
+
+    .auth-card {
+        padding: 1.85rem 1.35rem;
+        border-radius: 20px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .strength-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-header-actions .btn-switch-label {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-container {
+        animation: none;
+    }
+}
+/* Flask Flash Messages */
+
+.flash-messages {
+    margin-bottom: 20px;
+}
+
+.flash-message {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.flash-message.success {
+    background: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+}
+
+.flash-message.error {
+    background: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+}

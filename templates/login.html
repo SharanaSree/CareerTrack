@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in to CareerTrack to track job applications, manage internships, and prepare for upcoming interviews.">
+    <title>Login — CareerTrack</title>
+
+    <!-- Google Fonts matching index.html -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Shared landing theme + Authentication stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+
+    <!-- Authentication validation & UI interactions -->
+    <script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
+</head>
+<body class="auth-page">
+    <!-- Accessible skip link -->
+    <a class="skip-link" href="#login-main">Skip to login form</a>
+
+    <!-- Ambient futuristic background lighting -->
+    <div class="auth-backdrop" aria-hidden="true"></div>
+    <div class="auth-glow auth-glow-purple" aria-hidden="true"></div>
+    <div class="auth-glow auth-glow-blue" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         TOP NAVIGATION BAR
+         ========================================================= -->
+    <header class="auth-header">
+        <div class="container auth-header-inner">
+            <a href="{{ url_for('home') }}" class="brand" aria-label="CareerTrack Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="loginBrandGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#A855F7" />
+                                <stop offset="100%" stop-color="#38BDF8" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#loginBrandGrad)" fill-opacity="0.18" stroke="url(#loginBrandGrad)" stroke-width="1.6" />
+                        <path d="M7 15.5L10.5 12L13 14L17 8.5" stroke="url(#loginBrandGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M14 8.5H17V11.5" stroke="url(#loginBrandGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </span>
+                <span class="brand-name">CareerTrack</span>
+            </a>
+
+            <nav class="auth-header-actions" aria-label="Authentication navigation">
+                <a href="{{ url_for('home') }}" class="btn btn-ghost">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M19 12H5M5 12L11 18M5 12L11 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Home
+                </a>
+                <a href="{{ url_for('register') }}" class="btn btn-secondary">
+                    <span class="btn-switch-label">New here?</span> Create Account
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         CENTERED LOGIN CARD
+         ========================================================= -->
+    <main id="login-main" class="auth-main">
+        <div class="auth-container">
+            <section class="auth-card" aria-labelledby="login-heading">
+                <div class="auth-card-header">
+                    <div class="auth-badge">
+                        <span class="badge-dot" aria-hidden="true"></span>
+                        Student Workspace
+                    </div>
+                    <h1 id="login-heading" class="auth-title">
+                        <span class="gradient-text">Welcome Back!</span>
+                    </h1>
+                    <p class="auth-subtitle">Continue your career journey with CareerTrack.</p>
+                </div>
+
+                <!-- Flask Login Messages -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        <div class="flash-messages">
+            {% for category, message in messages %}
+                <div class="flash-message {{ category }}" role="alert">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endwith %}
+
+<!-- Flask Login Form -->
+                <form id="loginForm" class="auth-form" action="{{ url_for('login') }}" method="POST" novalidate>
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <!-- Email Address -->
+                    <div class="form-group">
+                        <label for="login-email" class="form-label">
+                            Email Address <span class="required-mark" aria-hidden="true">*</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8" />
+                                <path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            <input
+                                type="email"
+                                id="login-email"
+                                name="email"
+                                class="form-input"
+                                placeholder="you@university.edu"
+                                autocomplete="email"
+                                aria-describedby="login-email-error"
+                                required
+                            >
+                        </div>
+                        <p id="login-email-error" class="field-error" role="alert" aria-live="polite"></p>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="form-group">
+                        <label for="login-password" class="form-label">
+                            Password <span class="required-mark" aria-hidden="true">*</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <rect x="5" y="11" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+                                <path d="M8 11V7A4 4 0 0 1 16 7V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                            </svg>
+                            <input
+                                type="password"
+                                id="login-password"
+                                name="password"
+                                class="form-input form-input-password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                aria-describedby="login-password-error"
+                                required
+                            >
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-toggle-password="login-password"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M2 12C4.5 7.5 8 5.5 12 5.5C16 5.5 19.5 7.5 22 12C19.5 16.5 16 18.5 12 18.5C8 18.5 4.5 16.5 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" />
+                                </svg>
+                                <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M3 3L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                    <path d="M10.58 10.58A2.5 2.5 0 0 0 13.42 13.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                    <path d="M9.88 5.09A9.5 9.5 0 0 1 12 4.85C16 4.85 19.5 7 22 12C21.1 13.8 20.02 15.27 18.77 16.4M6.61 6.61C4.82 7.82 3.32 9.64 2 12C4.5 16.5 8 18.5 12 18.5C13.68 18.5 15.26 18.14 16.68 17.46" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </button>
+                        </div>
+                        <p id="login-password-error" class="field-error" role="alert" aria-live="polite"></p>
+                    </div>
+
+                    <!-- Remember Me & Forgot Password -->
+                    <div class="form-options">
+                        <label class="checkbox-label" for="remember-me">
+                            <input type="checkbox" id="remember-me" name="remember_me" class="checkbox-input">
+                            <span>Remember me</span>
+                        </label>
+
+                        <a href="#forgot-password" id="forgotPasswordLink" class="auth-link">
+                            Forgot Password?
+                        </a>
+                    </div>
+
+                    <!-- Informational notice for Forgot Password (no fake reset backend) -->
+                    <div id="forgotPasswordNotice" class="auth-notice" role="status" aria-live="polite" hidden>
+                        Password recovery will be enabled once backend email reset is connected in Flask.
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary btn-lg auth-submit">
+                        Login to Workspace
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- Card Footer Navigation -->
+                <div class="auth-card-footer">
+                    <p>
+                        Don&rsquo;t have an account?
+                        <a href="{{ url_for('register') }}" class="auth-link">Create your account</a>
+                    </p>
+                    <a href="{{ url_for('home') }}" class="auth-home-link">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M19 12H5M5 12L11 18M5 12L11 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        Back to Homepage
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="auth-footer">
+        <div class="container">
+            <p>&copy; 2026 CareerTrack &mdash; Smart Job &amp; Internship Management Platform</p>
+        </div>
+    </footer>
+</body>
+</html>

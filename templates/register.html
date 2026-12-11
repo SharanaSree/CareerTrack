@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your free CareerTrack student account to organize job and internship applications, interviews, and progress.">
+    <title>Create Account — CareerTrack</title>
+
+    <!-- Google Fonts matching index.html -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Shared landing theme + Authentication stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+
+    <!-- Authentication validation & UI interactions -->
+    <script src="{{ url_for('static', filename='js/auth.js') }}" defer></script>
+</head>
+<body class="auth-page">
+    <!-- Accessible skip link -->
+    <a class="skip-link" href="#register-main">Skip to registration form</a>
+
+    <!-- Ambient futuristic background lighting -->
+    <div class="auth-backdrop" aria-hidden="true"></div>
+    <div class="auth-glow auth-glow-purple" aria-hidden="true"></div>
+    <div class="auth-glow auth-glow-blue" aria-hidden="true"></div>
+
+    <!-- =========================================================
+         TOP NAVIGATION BAR
+         ========================================================= -->
+    <header class="auth-header">
+        <div class="container auth-header-inner">
+            <a href="{{ url_for('home') }}" class="brand" aria-label="CareerTrack Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="registerBrandGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#A855F7" />
+                                <stop offset="100%" stop-color="#38BDF8" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#registerBrandGrad)" fill-opacity="0.18" stroke="url(#registerBrandGrad)" stroke-width="1.6" />
+                        <path d="M7 15.5L10.5 12L13 14L17 8.5" stroke="url(#registerBrandGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M14 8.5H17V11.5" stroke="url(#registerBrandGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </span>
+                <span class="brand-name">CareerTrack</span>
+            </a>
+
+            <nav class="auth-header-actions" aria-label="Authentication navigation">
+                <a href="{{ url_for('home') }}" class="btn btn-ghost">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M19 12H5M5 12L11 18M5 12L11 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Home
+                </a>
+                <a href="{{ url_for('login') }}" class="btn btn-secondary">
+                    <span class="btn-switch-label">Already registered?</span> Login
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         CENTERED REGISTRATION CARD
+         ========================================================= -->
+    <main id="register-main" class="auth-main">
+        <div class="auth-container auth-container-wide">
+            <section class="auth-card" aria-labelledby="register-heading">
+                <div class="auth-card-header">
+                    <div class="auth-badge">
+                        <span class="badge-dot" aria-hidden="true"></span>
+                        Get Started Free
+                    </div>
+                    <h1 id="register-heading" class="auth-title">
+                        <span class="gradient-text">Create Your Account</span>
+                    </h1>
+                    <p class="auth-subtitle">Start organizing your career journey today.</p>
+                </div>
+
+                <!-- Flask Registration Messages -->
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-messages">
+                            {% for category, message in messages %}
+                                <div class="flash-message {{ category }}" role="alert">
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                <!-- Flask Registration Form -->
+                <form id="registerForm" class="auth-form" action="{{ url_for('register') }}" method="POST" novalidate>
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <!-- Full Name & Email Address -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-fullname" class="form-label">
+                                Full Name <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8" />
+                                    <path d="M4 20C4 16.6863 7.58172 14 12 14C16.4183 14 20 16.6863 20 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                </svg>
+                                <input
+                                    type="text"
+                                    id="reg-fullname"
+                                    name="full_name"
+                                    class="form-input"
+                                    placeholder="Aarav Sharma"
+                                    autocomplete="name"
+                                    aria-describedby="reg-fullname-error"
+                                    required
+                                >
+                            </div>
+                            <p id="reg-fullname-error" class="field-error" role="alert" aria-live="polite"></p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-email" class="form-label">
+                                Email Address <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8" />
+                                    <path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <input
+                                    type="email"
+                                    id="reg-email"
+                                    name="email"
+                                    class="form-input"
+                                    placeholder="you@university.edu"
+                                    autocomplete="email"
+                                    aria-describedby="reg-email-error"
+                                    required
+                                >
+                            </div>
+                            <p id="reg-email-error" class="field-error" role="alert" aria-live="polite"></p>
+                        </div>
+                    </div>
+
+                    <!-- College Name & Department -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-college" class="form-label">
+                                College Name <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M12 3L2 8L12 13L22 8L12 3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                                    <path d="M6 10.5V16.5C6 18.1569 8.68629 19.5 12 19.5C15.3137 19.5 18 18.1569 18 16.5V10.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                </svg>
+                                <input
+                                    type="text"
+                                    id="reg-college"
+                                    name="college_name"
+                                    class="form-input"
+                                    placeholder="National Institute of Tech"
+                                    autocomplete="organization"
+                                    aria-describedby="reg-college-error"
+                                    required
+                                >
+                            </div>
+                            <p id="reg-college-error" class="field-error" role="alert" aria-live="polite"></p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-department" class="form-label">
+                                Department <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8" />
+                                    <path d="M8 9H16M8 13H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                </svg>
+                                <input
+                                    type="text"
+                                    id="reg-department"
+                                    name="department"
+                                    class="form-input"
+                                    placeholder="Computer Science"
+                                    aria-describedby="reg-department-error"
+                                    required
+                                >
+                            </div>
+                            <p id="reg-department-error" class="field-error" role="alert" aria-live="polite"></p>
+                        </div>
+                    </div>
+
+                    <!-- Password & Confirm Password -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reg-password" class="form-label">
+                                Password <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <rect x="5" y="11" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+                                    <path d="M8 11V7A4 4 0 0 1 16 7V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                </svg>
+                                <input
+                                    type="password"
+                                    id="reg-password"
+                                    name="password"
+                                    class="form-input form-input-password"
+                                    placeholder="Create a strong password"
+                                    autocomplete="new-password"
+                                    aria-describedby="reg-password-error password-strength-text"
+                                    required
+                                >
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-toggle-password="reg-password"
+                                    aria-label="Show password"
+                                    aria-pressed="false"
+                                >
+                                    <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M2 12C4.5 7.5 8 5.5 12 5.5C16 5.5 19.5 7.5 22 12C19.5 16.5 16 18.5 12 18.5C8 18.5 4.5 16.5 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" />
+                                    </svg>
+                                    <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M3 3L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                        <path d="M10.58 10.58A2.5 2.5 0 0 0 13.42 13.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                        <path d="M9.88 5.09A9.5 9.5 0 0 1 12 4.85C16 4.85 19.5 7 22 12C21.1 13.8 20.02 15.27 18.77 16.4M6.61 6.61C4.82 7.82 3.32 9.64 2 12C4.5 16.5 8 18.5 12 18.5C13.68 18.5 15.26 18.14 16.68 17.46" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <p id="reg-password-error" class="field-error" role="alert" aria-live="polite"></p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reg-confirm-password" class="form-label">
+                                Confirm Password <span class="required-mark" aria-hidden="true">*</span>
+                            </label>
+                            <div class="input-wrapper">
+                                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <rect x="5" y="11" width="14" height="10" rx="2.5" stroke="currentColor" stroke-width="1.8" />
+                                    <path d="M8 11V7A4 4 0 0 1 16 7V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                </svg>
+                                <input
+                                    type="password"
+                                    id="reg-confirm-password"
+                                    name="confirm_password"
+                                    class="form-input form-input-password"
+                                    placeholder="Re-enter your password"
+                                    autocomplete="new-password"
+                                    aria-describedby="reg-confirm-password-error reg-confirm-password-match"
+                                    required
+                                >
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-toggle-password="reg-confirm-password"
+                                    aria-label="Show confirm password"
+                                    aria-pressed="false"
+                                >
+                                    <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M2 12C4.5 7.5 8 5.5 12 5.5C16 5.5 19.5 7.5 22 12C19.5 16.5 16 18.5 12 18.5C8 18.5 4.5 16.5 2 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.8" />
+                                    </svg>
+                                    <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M3 3L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                        <path d="M10.58 10.58A2.5 2.5 0 0 0 13.42 13.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                        <path d="M9.88 5.09A9.5 9.5 0 0 1 12 4.85C16 4.85 19.5 7 22 12C21.1 13.8 20.02 15.27 18.77 16.4M6.61 6.61C4.82 7.82 3.32 9.64 2 12C4.5 16.5 8 18.5 12 18.5C13.68 18.5 15.26 18.14 16.68 17.46" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                            </div>
+                            <p id="reg-confirm-password-error" class="field-error" role="alert" aria-live="polite"></p>
+                            <p id="reg-confirm-password-match" class="field-success" aria-live="polite"></p>
+                        </div>
+                    </div>
+
+                    <!-- Password Strength Indicator -->
+                    <div id="passwordStrengthMeter" class="strength-meter" data-strength="0">
+                        <div class="strength-bars" aria-hidden="true">
+                            <span class="strength-bar"></span>
+                            <span class="strength-bar"></span>
+                            <span class="strength-bar"></span>
+                            <span class="strength-bar"></span>
+                        </div>
+                        <div class="strength-meta">
+                            <span id="password-strength-text" class="strength-label" aria-live="polite">
+                                Password strength: Enter a password
+                            </span>
+                            <span class="strength-hint">8+ chars, uppercase, number &amp; symbol</span>
+                        </div>
+                    </div>
+
+                    <!-- Terms & Conditions -->
+                    <div class="form-group">
+                        <label class="checkbox-label" for="terms-checkbox">
+                            <input
+                                type="checkbox"
+                                id="terms-checkbox"
+                                name="terms"
+                                class="checkbox-input"
+                                aria-describedby="terms-error"
+                                required
+                            >
+                            <span>
+                                I agree to the CareerTrack Terms &amp; Conditions and Privacy Policy.
+                            </span>
+                        </label>
+                        <p id="terms-error" class="field-error" role="alert" aria-live="polite"></p>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary btn-lg auth-submit">
+                        Create Account
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- Card Footer Navigation -->
+                <div class="auth-card-footer">
+                    <p>
+                        Already have an account?
+                        <a href="{{ url_for('login') }}" class="auth-link">Sign in to your account</a>
+                    </p>
+                    <a href="{{ url_for('home') }}" class="auth-home-link">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M19 12H5M5 12L11 18M5 12L11 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        Back to Homepage
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="auth-footer">
+        <div class="container">
+            <p>&copy; 2026 CareerTrack &mdash; Smart Job &amp; Internship Management Platform</p>
+        </div>
+    </footer>
+</body>
+</html>

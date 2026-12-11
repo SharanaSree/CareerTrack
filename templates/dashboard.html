@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CareerTrack Student Dashboard — Track job applications, manage internships, schedule interviews, and monitor analytics.">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>Dashboard — CareerTrack</title>
+
+    <!-- Fonts matching existing CareerTrack theme -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Dedicated Dashboard Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <!-- Lucide Icons + Dashboard Script -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+</head>
+<body class="dashboard-body">
+    <!-- Ambient futuristic corner glows & subtle grid -->
+    <div class="dash-ambient" aria-hidden="true">
+        <div class="ambient-orb ambient-orb-top"></div>
+        <div class="ambient-orb ambient-orb-bottom"></div>
+        <div class="ambient-grid"></div>
+    </div>
+
+    <div id="dashShell" class="dash-shell">
+        <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+        <!-- =========================================================
+             1. COLLAPSIBLE LEFT SIDEBAR
+             ========================================================= -->
+        <aside class="dash-sidebar" aria-label="Dashboard sidebar">
+            <div class="sidebar-header">
+                <a href="{{ url_for('dashboard') }}" class="sidebar-brand" aria-label="CareerTrack Dashboard">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="dashBrandGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#A855F7" />
+                                    <stop offset="100%" stop-color="#38BDF8" />
+                                </linearGradient>
+                            </defs>
+                            <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#dashBrandGrad)" fill-opacity="0.18" stroke="url(#dashBrandGrad)" stroke-width="1.6" />
+                            <path d="M7 15.5L10.5 12L13 14L17 8.5" stroke="url(#dashBrandGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M14 8.5H17V11.5" stroke="url(#dashBrandGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <span class="brand-name">CareerTrack</span>
+                </a>
+
+                <button
+                    type="button"
+                    id="sidebarCollapseBtn"
+                    class="sidebar-collapse-btn"
+                    aria-label="Toggle sidebar width"
+                    aria-expanded="true"
+                    data-tooltip="Collapse sidebar"
+                >
+                    <i data-lucide="panel-left-close"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Main workspace navigation">
+                <span class="nav-section-label">Workspace</span>
+
+                <button type="button" class="sidebar-link is-active" data-nav-section="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span class="sidebar-label">Dashboard</span>
+                </button>
+
+                <button type="button" class="sidebar-link" data-nav-section="applications">
+                    <i data-lucide="briefcase"></i>
+                    <span class="sidebar-label">My Applications</span>
+                    <span id="navAppCount" class="nav-badge">0</span>
+                </button>
+
+                <button type="button" class="sidebar-link" data-nav-section="internships">
+                    <i data-lucide="graduation-cap"></i>
+                    <span class="sidebar-label">Internships</span>
+                </button>
+
+                <button type="button" class="sidebar-link" data-nav-section="interviews">
+                    <i data-lucide="calendar-clock"></i>
+                    <span class="sidebar-label">Interviews</span>
+                </button>
+
+                <button type="button" class="sidebar-link" data-nav-section="companies">
+                    <i data-lucide="building-2"></i>
+                    <span class="sidebar-label">Companies</span>
+                </button>
+
+                <button type="button" class="sidebar-link" data-nav-section="analytics">
+                    <i data-lucide="bar-chart-3"></i>
+                    <span class="sidebar-label">Analytics</span>
+                </button>
+
+                <span class="nav-section-label">Account</span>
+
+                <button type="button" class="sidebar-link" data-nav-section="profile">
+                    <i data-lucide="user-circle"></i>
+                    <span class="sidebar-label">My Profile</span>
+                </button>
+
+                <button type="button" class="sidebar-link" data-nav-section="settings">
+                    <i data-lucide="settings"></i>
+                    <span class="sidebar-label">Settings</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="sidebar-orb-card">
+                    <p id="sidebarCollegeText" class="sidebar-orb-title">{{ profile.college_name or "Student Workspace" }}</p>
+                    <p id="sidebarDeptText" class="sidebar-orb-text">
+                        {{ profile.department or "Connected to CareerTrack MySQL" }}
+                    </p>
+                </div>
+
+                <a href="{{ url_for('logout') }}" class="sidebar-link sidebar-logout">
+                    <i data-lucide="log-out"></i>
+                    <span class="sidebar-label">Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- =========================================================
+             MAIN WORKSPACE COLUMN
+             ========================================================= -->
+        <div class="dash-main-wrap">
+            <!-- 2. TOP NAVIGATION BAR -->
+            <header class="dash-topbar">
+                <div class="topbar-left">
+                    <button
+                        type="button"
+                        id="mobileMenuBtn"
+                        class="mobile-menu-btn"
+                        aria-label="Open navigation menu"
+                    >
+                        <i data-lucide="menu"></i>
+                    </button>
+
+                    <div class="topbar-search">
+                        <i data-lucide="search" class="topbar-search-icon"></i>
+                        <input
+                            type="search"
+                            id="dashboardSearchInput"
+                            class="topbar-search-input"
+                            placeholder="Search companies, roles, or status..."
+                            aria-label="Search applications"
+                        >
+                        <span class="search-kbd">/</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <!-- Notification Bell Dropdown -->
+                    <div class="dropdown-wrap">
+                        <button
+                            type="button"
+                            class="icon-btn"
+                            data-dropdown-toggle="notificationsMenu"
+                            aria-expanded="false"
+                            aria-label="Notifications"
+                            data-tooltip="Notifications"
+                        >
+                            <i data-lucide="bell"></i>
+                            <span id="notifUnreadDot" class="notif-dot" aria-hidden="true" hidden></span>
+                        </button>
+
+                        <div id="notificationsMenu" class="dropdown-menu" role="menu">
+                            <div class="dropdown-header">
+                                <strong>Notifications</strong>
+                                <span id="notifCountTag" class="dropdown-tag">0 active</span>
+                            </div>
+                            <div id="notificationsList" class="notif-list">
+                                <p class="notif-empty-text">No upcoming interview or pipeline alerts.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Profile Avatar & Dropdown -->
+                    <div class="dropdown-wrap">
+                        <button
+                            type="button"
+                            class="profile-trigger"
+                            data-dropdown-toggle="profileMenu"
+                            aria-expanded="false"
+                            aria-label="Student profile menu"
+                        >
+                            <span id="profileAvatar" class="profile-avatar" aria-hidden="true">CT</span>
+                            <span class="profile-meta">
+                                <span id="studentNameValue" class="profile-name">{{ profile.full_name or full_name or "Student" }}</span>
+                                <span id="studentRoleSub" class="profile-role">{{ profile.department or "Student Workspace" }}</span>
+                            </span>
+                            <i data-lucide="chevron-down" class="profile-chevron"></i>
+                        </button>
+
+                        <div id="profileMenu" class="dropdown-menu dropdown-menu-sm" role="menu">
+                            <button type="button" class="dropdown-action" data-nav-section="profile">
+                                <i data-lucide="user"></i>
+                                My Profile
+                            </button>
+                            <button type="button" class="dropdown-action" data-open-modal="update-profile">
+                                <i data-lucide="pencil"></i>
+                                Edit Profile
+                            </button>
+                            <button type="button" class="dropdown-action" data-nav-section="settings">
+                                <i data-lucide="sliders-horizontal"></i>
+                                Settings
+                            </button>
+                            <div class="dropdown-divider"></div>
+                            <a href="{{ url_for('logout') }}" class="dropdown-action danger">
+                                <i data-lucide="log-out"></i>
+                                Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- =========================================================
+                 DASHBOARD BODY CONTENT
+                 ========================================================= -->
+            <main class="dash-content">
+                <!-- HERO WELCOME HEADER -->
+                <section class="hero-header" aria-label="Dashboard greeting">
+                    <div>
+                        <h1 class="hero-welcome-title">
+                            Welcome back, <span id="heroStudentName">{{ profile.full_name or full_name or "Student" }}</span>
+                        </h1>
+                        <div class="hero-welcome-sub">
+                            <span class="date-pill">
+                                <i data-lucide="calendar"></i>
+                                <span id="currentDateText">Current Date</span>
+                            </span>
+                            <span>Track your job applications, internships, and upcoming interviews.</span>
+                        </div>
+                    </div>
+
+                    <div class="segmented-bar" role="tablist" aria-label="Quick view switcher">
+                        <button type="button" class="segmented-btn is-active" data-segment-target="dashboard">Overview</button>
+                        <button type="button" class="segmented-btn" data-segment-target="applications">Applications</button>
+                        <button type="button" class="segmented-btn" data-segment-target="interviews">Interviews</button>
+                        <button type="button" class="segmented-btn" data-segment-target="analytics">Analytics</button>
+                    </div>
+                </section>
+
+                <!-- 3. STATISTICS CARDS (REAL DATABASE COUNTS) -->
+                <section
+                    class="stats-grid section-block"
+                    data-section-block="dashboard,applications,internships,analytics"
+                    aria-label="Application statistics"
+                >
+                    <article class="glass-card glass-card-interactive stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon-box stat-icon-purple">
+                                <i data-lucide="layers"></i>
+                            </span>
+                            <svg class="stat-sparkline" viewBox="0 0 96 34" aria-hidden="true">
+                                <path d="M2 24 Q18 10 32 18 T64 12 T94 6" fill="none" stroke="#a855f7" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <span class="stat-label">Total Applications</span>
+                        <div class="stat-bottom">
+                            <strong id="statTotalApps" class="stat-value">0</strong>
+                            <span id="statTotalSub" class="stat-trend trend-up">All tracked roles</span>
+                        </div>
+                    </article>
+
+                    <article class="glass-card glass-card-interactive stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon-box stat-icon-blue">
+                                <i data-lucide="calendar-check-2"></i>
+                            </span>
+                            <svg class="stat-sparkline" viewBox="0 0 96 34" aria-hidden="true">
+                                <path d="M2 26 Q22 22 38 14 T68 18 T94 8" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <span class="stat-label">Interviews Scheduled</span>
+                        <div class="stat-bottom">
+                            <strong id="statInterviews" class="stat-value">0</strong>
+                            <span id="statInterviewsSub" class="stat-trend trend-info">None scheduled</span>
+                        </div>
+                    </article>
+
+                    <article class="glass-card glass-card-interactive stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon-box stat-icon-emerald">
+                                <i data-lucide="award"></i>
+                            </span>
+                            <svg class="stat-sparkline" viewBox="0 0 96 34" aria-hidden="true">
+                                <path d="M2 28 Q26 24 44 19 T74 14 T94 5" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <span class="stat-label">Offers Received</span>
+                        <div class="stat-bottom">
+                            <strong id="statOffers" class="stat-value">0</strong>
+                            <span id="statOffersSub" class="stat-trend trend-up">Accepted &amp; pending</span>
+                        </div>
+                    </article>
+
+                    <article class="glass-card glass-card-interactive stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon-box stat-icon-amber">
+                                <i data-lucide="x-circle"></i>
+                            </span>
+                            <svg class="stat-sparkline" viewBox="0 0 96 34" aria-hidden="true">
+                                <path d="M2 16 Q22 22 42 15 T72 24 T94 20" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                        <span class="stat-label">Rejections</span>
+                        <div class="stat-bottom">
+                            <strong id="statRejections" class="stat-value">0</strong>
+                            <span class="stat-trend trend-neutral">Closed applications</span>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- 7. ANALYTICS ROW: LINE TREND + STATUS ARC GAUGE -->
+                <section
+                    class="analytics-grid section-block"
+                    data-section-block="dashboard,analytics"
+                    aria-label="Career analytics overview"
+                >
+                    <!-- Chart 1: Applications Over Time -->
+                    <article class="glass-card">
+                        <div class="card-header-row">
+                            <div class="card-title-group">
+                                <h2 class="card-title">Applications Over Time</h2>
+                                <p class="card-subtitle">Monthly application activity across the last 6 months</p>
+                            </div>
+                        </div>
+
+                        <div class="analytics-metric-row">
+                            <strong id="trendTotalValue" class="analytics-big-num">0</strong>
+                            <span class="stat-trend trend-up">Submissions in last 6 months</span>
+                        </div>
+
+                        <div class="chart-canvas-box">
+                            <svg id="applicationsTrendSvg" class="line-chart-svg" viewBox="0 0 560 190" role="img" aria-label="Applications over time chart"></svg>
+                        </div>
+                    </article>
+
+                    <!-- Chart 2: Application Status Distribution -->
+                    <article class="glass-card">
+                        <div class="card-header-row">
+                            <div class="card-title-group">
+                                <h2 class="card-title">Status Distribution</h2>
+                                <p class="card-subtitle">Real-time pipeline breakdown</p>
+                            </div>
+                        </div>
+
+                        <div class="gauge-wrap">
+                            <div class="gauge-svg-box">
+                                <svg id="statusArcGaugeSvg" class="gauge-svg" viewBox="0 0 248 148" role="img" aria-label="Application status distribution arc"></svg>
+                                <div class="gauge-center-label">
+                                    <span id="gaugeScoreValue" class="gauge-score">0%</span>
+                                    <span class="gauge-caption">Active Pipeline</span>
+                                </div>
+                            </div>
+
+                            <div class="status-legend-grid">
+                                <div class="legend-item">
+                                    <span class="legend-left">
+                                        <span class="legend-dot" style="background: #3b82f6;"></span>
+                                        Applied
+                                    </span>
+                                    <span id="pctApplied" class="legend-pct">0%</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-left">
+                                        <span class="legend-dot" style="background: #8b5cf6;"></span>
+                                        Interview
+                                    </span>
+                                    <span id="pctInterview" class="legend-pct">0%</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-left">
+                                        <span class="legend-dot" style="background: #10b981;"></span>
+                                        Offer
+                                    </span>
+                                    <span id="pctOffer" class="legend-pct">0%</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-left">
+                                        <span class="legend-dot" style="background: #f43f5e;"></span>
+                                        Rejected
+                                    </span>
+                                    <span id="pctRejected" class="legend-pct">0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+
+                <!-- Chart 3: Applications by Job Type -->
+                <section
+                    class="glass-card section-block"
+                    data-section-block="dashboard,analytics"
+                    aria-label="Applications by job type"
+                >
+                    <div class="card-header-row">
+                        <div class="card-title-group">
+                            <h2 class="card-title">Applications by Job Type</h2>
+                            <p class="card-subtitle">Distribution across internships, full-time roles, co-ops, and part-time tracks</p>
+                        </div>
+                    </div>
+
+                    <div class="jobtype-grid">
+                        <div class="jobtype-item">
+                            <div class="jobtype-head">
+                                <span>Internship</span>
+                                <span id="typeInternCount" class="jobtype-count">0</span>
+                            </div>
+                            <div class="jobtype-bar-track">
+                                <div id="typeInternBar" class="jobtype-bar-fill fill-purple" style="width: 0%;"></div>
+                            </div>
+                            <span class="jobtype-meta">Summer &amp; semester cohorts</span>
+                        </div>
+
+                        <div class="jobtype-item">
+                            <div class="jobtype-head">
+                                <span>Full-Time</span>
+                                <span id="typeFullCount" class="jobtype-count">0</span>
+                            </div>
+                            <div class="jobtype-bar-track">
+                                <div id="typeFullBar" class="jobtype-bar-fill fill-cyan" style="width: 0%;"></div>
+                            </div>
+                            <span class="jobtype-meta">New-grad &amp; entry roles</span>
+                        </div>
+
+                        <div class="jobtype-item">
+                            <div class="jobtype-head">
+                                <span>Co-op</span>
+                                <span id="typeCoopCount" class="jobtype-count">0</span>
+                            </div>
+                            <div class="jobtype-bar-track">
+                                <div id="typeCoopBar" class="jobtype-bar-fill fill-emerald" style="width: 0%;"></div>
+                            </div>
+                            <span class="jobtype-meta">6-month academic track</span>
+                        </div>
+
+                        <div class="jobtype-item">
+                            <div class="jobtype-head">
+                                <span>Part-Time</span>
+                                <span id="typePartCount" class="jobtype-count">0</span>
+                            </div>
+                            <div class="jobtype-bar-track">
+                                <div id="typePartBar" class="jobtype-bar-fill fill-amber" style="width: 0%;"></div>
+                            </div>
+                            <span class="jobtype-meta">Flexible campus hours</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4, 5, 6, 9. MAIN WORKSPACE SPLIT -->
+                <section class="workspace-grid">
+                    <!-- LEFT PRIMARY COLUMN: APPLICATION OVERVIEW TABLE -->
+                    <div class="workspace-primary section-block" data-section-block="dashboard,applications,internships">
+                        <article class="glass-card">
+                            <div class="card-header-row">
+                                <div class="card-title-group">
+                                    <h2 class="card-title">Application Overview</h2>
+                                    <p class="card-subtitle">Monitor your submitted roles, job types, and statuses</p>
+                                </div>
+
+                                <button type="button" class="btn-primary-glow" data-open-app-modal="create">
+                                    <i data-lucide="plus"></i>
+                                    Add Application
+                                </button>
+                            </div>
+
+                            <div class="filter-toolbar">
+                                <div class="filter-chips" role="group" aria-label="Filter applications by status">
+                                    <button type="button" class="filter-chip is-active" data-status-filter="All">All</button>
+                                    <button type="button" class="filter-chip" data-status-filter="Applied">Applied</button>
+                                    <button type="button" class="filter-chip" data-status-filter="Interview">Interview</button>
+                                    <button type="button" class="filter-chip" data-status-filter="Offer">Offer</button>
+                                    <button type="button" class="filter-chip" data-status-filter="Rejected">Rejected</button>
+                                </div>
+
+                                <select id="jobTypeFilterSelect" class="filter-select" aria-label="Filter by job type">
+                                    <option value="All">All Job Types</option>
+                                    <option value="Internship">Internship</option>
+                                    <option value="Full-Time">Full-Time</option>
+                                    <option value="Co-op">Co-op</option>
+                                    <option value="Part-Time">Part-Time</option>
+                                </select>
+                            </div>
+
+                            <div id="applicationsTableWrap" class="table-scroll" hidden>
+                                <table class="app-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Company</th>
+                                            <th>Job Role</th>
+                                            <th>Application Date</th>
+                                            <th>Job Type</th>
+                                            <th>Status</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="applicationsTableBody"></tbody>
+                                </table>
+                            </div>
+
+                            <!-- 10. EMPTY STATE: APPLICATIONS -->
+                            <div id="applicationsEmptyState" class="empty-state">
+                                <span class="empty-icon-ring">
+                                    <i data-lucide="folder-plus"></i>
+                                </span>
+                                <h3 id="applicationsEmptyTitle" class="empty-title">No applications tracked yet</h3>
+                                <p id="applicationsEmptyDesc" class="empty-desc">
+                                    Start logging your job and internship applications to track statuses, links, and offers in one place.
+                                </p>
+                                <button type="button" class="btn-primary-glow" data-open-app-modal="create">
+                                    <i data-lucide="plus"></i>
+                                    Add Your First Application
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- RIGHT SECONDARY COLUMN: UPCOMING INTERVIEWS, CALENDAR & CAREER TIPS -->
+                    <div class="workspace-secondary">
+                        <!-- 5. UPCOMING INTERVIEWS -->
+                        <article class="glass-card section-block" data-section-block="dashboard,interviews">
+                            <div class="card-header-row">
+                                <div class="card-title-group">
+                                    <h2 class="card-title">Upcoming Interviews</h2>
+                                    <p class="card-subtitle">Scheduled rounds &amp; preparation notes</p>
+                                </div>
+                                <button
+                                    type="button"
+                                    class="btn-card-action"
+                                    data-open-interview-modal="create"
+                                    data-tooltip="Schedule Interview"
+                                    aria-label="Schedule interview"
+                                >
+                                    <i data-lucide="plus"></i>
+                                </button>
+                            </div>
+
+                            <div id="upcomingInterviewsList" class="interview-list" hidden></div>
+
+                            <!-- 10. EMPTY STATE: INTERVIEWS -->
+                            <div id="interviewsEmptyState" class="empty-state">
+                                <span class="empty-icon-ring">
+                                    <i data-lucide="calendar-plus"></i>
+                                </span>
+                                <h3 class="empty-title">No upcoming interviews scheduled</h3>
+                                <p class="empty-desc">
+                                    Schedule your interview rounds with dates, times, and preparation notes so nothing slips through.
+                                </p>
+                                <button type="button" class="btn-primary-glow" data-open-interview-modal="create">
+                                    <i data-lucide="calendar-plus"></i>
+                                    Schedule Interview
+                                </button>
+                            </div>
+                        </article>
+
+                        <!-- 6. MONTHLY CALENDAR -->
+                        <article class="glass-card section-block" data-section-block="dashboard,interviews">
+                            <div class="card-header-row">
+                                <div class="card-title-group">
+                                    <h2 class="card-title">Career Calendar</h2>
+                                    <p class="card-subtitle">Scheduled interviews &amp; application dates</p>
+                                </div>
+                                <div class="calendar-controls">
+                                    <button type="button" id="calPrevMonthBtn" class="btn-card-action" aria-label="Previous month" data-tooltip="Previous month">
+                                        <i data-lucide="chevron-left"></i>
+                                    </button>
+                                    <span id="calendarMonthLabel" class="calendar-month-label">November 2026</span>
+                                    <button type="button" id="calNextMonthBtn" class="btn-card-action" aria-label="Next month" data-tooltip="Next month">
+                                        <i data-lucide="chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="calendar-weekdays" aria-hidden="true">
+                                <span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span>
+                            </div>
+                            <div id="calendarDaysGrid" class="calendar-days" role="grid" aria-label="Monthly calendar"></div>
+
+                            <div class="calendar-legend">
+                                <div class="cal-legend-items">
+                                    <span class="cal-legend-item">
+                                        <span class="cal-dot cal-dot-interview"></span>
+                                        Interview
+                                    </span>
+                                    <span class="cal-legend-item">
+                                        <span class="cal-dot cal-dot-deadline"></span>
+                                        Applied Date
+                                    </span>
+                                </div>
+                                <span>Click a day for details</span>
+                            </div>
+
+                            <div id="calendarSelectedNote" class="calendar-selected-note"></div>
+                        </article>
+
+                        <!-- 9. CAREER TIPS CARD -->
+                        <article class="glass-card career-tips-card section-block" data-section-block="dashboard,interviews,analytics">
+                            <div class="card-header-row">
+                                <div class="card-title-group">
+                                    <h2 class="card-title">
+                                        <i data-lucide="sparkles"></i>
+                                        Career Tips
+                                    </h2>
+                                    <p class="card-subtitle">Curated advice for student job seekers</p>
+                                </div>
+                                <span class="tip-badge">Student Guide</span>
+                            </div>
+
+                            <p id="careerTipQuote" class="tip-quote"></p>
+
+                            <div class="tip-footer">
+                                <span id="careerTipCategory" class="tip-category">Resume Optimization</span>
+                                <button type="button" id="nextCareerTipBtn" class="btn-tip-next">
+                                    Next Tip
+                                    <i data-lucide="arrow-right"></i>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- DEDICATED SIDEBAR VIEW: COMPANIES -->
+                <section class="glass-card section-block" data-section-block="companies,standalone-only" hidden>
+                    <div class="card-header-row">
+                        <div class="card-title-group">
+                            <h2 class="card-title">Target Companies</h2>
+                            <p class="card-subtitle">Organizations derived from your saved applications</p>
+                        </div>
+                        <button type="button" class="btn-primary-glow" data-open-app-modal="create">
+                            <i data-lucide="plus"></i>
+                            Add Application
+                        </button>
+                    </div>
+                    <div id="companiesPanelGrid" class="info-panel-grid"></div>
+                    <div id="companiesEmptyState" class="empty-state" hidden>
+                        <span class="empty-icon-ring">
+                            <i data-lucide="building-2"></i>
+                        </span>
+                        <h3 class="empty-title">No companies tracked yet</h3>
+                        <p class="empty-desc">Add an application to automatically organize target companies here.</p>
+                    </div>
+                </section>
+
+                <!-- DEDICATED SIDEBAR VIEW: MY PROFILE (REAL STUDENT DATA) -->
+                <section class="glass-card section-block" data-section-block="profile,standalone-only" hidden>
+                    <div class="card-header-row">
+                        <div class="card-title-group">
+                            <h2 class="card-title">My Student Profile</h2>
+                            <p class="card-subtitle">Your registered account details from CareerTrack</p>
+                        </div>
+                        <button type="button" class="btn-primary-glow" data-open-modal="update-profile">
+                            <i data-lucide="pencil"></i>
+                            Update Profile
+                        </button>
+                    </div>
+                    <div class="info-panel-grid">
+                        <div class="info-tile">
+                            <p class="info-tile-label">Full Name</p>
+                            <p id="profileViewName" class="info-tile-value">{{ profile.full_name }}</p>
+                        </div>
+                        <div class="info-tile">
+                            <p class="info-tile-label">Email Address</p>
+                            <p id="profileViewEmail" class="info-tile-value">{{ profile.email }}</p>
+                        </div>
+                        <div class="info-tile">
+                            <p class="info-tile-label">College</p>
+                            <p id="profileViewCollege" class="info-tile-value">{{ profile.college_name or "Not specified" }}</p>
+                        </div>
+                        <div class="info-tile">
+                            <p class="info-tile-label">Department</p>
+                            <p id="profileViewDepartment" class="info-tile-value">{{ profile.department or "Not specified" }}</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DEDICATED SIDEBAR VIEW: SETTINGS -->
+                <section class="glass-card section-block" data-section-block="settings,standalone-only" hidden>
+                    <div class="card-header-row">
+                        <div class="card-title-group">
+                            <h2 class="card-title">Workspace Settings</h2>
+                            <p class="card-subtitle">Account &amp; session security details</p>
+                        </div>
+                    </div>
+                    <div class="info-panel-grid">
+                        <div class="info-tile">
+                            <p class="info-tile-label">Signed-in Account</p>
+                            <p class="info-tile-value">{{ profile.email }}</p>
+                        </div>
+                        <div class="info-tile">
+                            <p class="info-tile-label">Database Protection</p>
+                            <p class="info-tile-value">User-scoped SQL &amp; CSRF Protection Active</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 8. QUICK ACTIONS GRID -->
+                <section class="section-block" data-section-block="dashboard,applications,internships,interviews" aria-label="Quick actions">
+                    <div class="card-header-row" style="margin-bottom: 0.85rem;">
+                        <div class="card-title-group">
+                            <h2 class="card-title">Quick Actions</h2>
+                            <p class="card-subtitle">Launch common CareerTrack workflows in one click</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions-grid">
+                        <button type="button" class="glass-card glass-card-interactive quick-action-card" data-open-app-modal="create">
+                            <div class="quick-action-head">
+                                <span class="quick-action-icon">
+                                    <i data-lucide="file-plus-2"></i>
+                                </span>
+                                <span class="quick-action-title">Add Application</span>
+                            </div>
+                            <p class="quick-action-desc">
+                                Save a new job application with role, status, link, and notes.
+                            </p>
+                        </button>
+
+                        <button type="button" class="glass-card glass-card-interactive quick-action-card" data-open-app-modal="internship">
+                            <div class="quick-action-head">
+                                <span class="quick-action-icon">
+                                    <i data-lucide="graduation-cap"></i>
+                                </span>
+                                <span class="quick-action-title">Add Internship</span>
+                            </div>
+                            <p class="quick-action-desc">
+                                Log an internship application pre-configured for student cohorts.
+                            </p>
+                        </button>
+
+                        <button type="button" class="glass-card glass-card-interactive quick-action-card" data-open-interview-modal="create">
+                            <div class="quick-action-head">
+                                <span class="quick-action-icon">
+                                    <i data-lucide="calendar-plus"></i>
+                                </span>
+                                <span class="quick-action-title">Schedule Interview</span>
+                            </div>
+                            <p class="quick-action-desc">
+                                Pin technical or HR interview rounds directly onto your Career Calendar.
+                            </p>
+                        </button>
+
+                        <button type="button" class="glass-card glass-card-interactive quick-action-card" data-open-modal="update-profile">
+                            <div class="quick-action-head">
+                                <span class="quick-action-icon">
+                                    <i data-lucide="user-cog"></i>
+                                </span>
+                                <span class="quick-action-title">Update Profile</span>
+                            </div>
+                            <p class="quick-action-desc">
+                                Update your full name, college, and department details.
+                            </p>
+                        </button>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 1: ADD / EDIT APPLICATION
+         ========================================================= -->
+    <div id="applicationModal" class="ui-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+        <div class="ui-modal ui-modal-lg">
+            <div class="ui-modal-header">
+                <h3 id="appModalTitle" class="ui-modal-title">Add Application</h3>
+                <button type="button" class="btn-card-action" data-close-modal="applicationModal" aria-label="Close modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div id="appModalError" class="modal-error-banner" hidden></div>
+
+            <form id="applicationForm" class="ui-modal-form">
+                <input type="hidden" id="appFormId" value="">
+
+                <div class="modal-form-grid">
+                    <div class="modal-field">
+                        <label for="appCompanyInput">Company Name *</label>
+                        <input type="text" id="appCompanyInput" maxlength="150" placeholder="e.g. CloudScale Systems" required>
+                    </div>
+                    <div class="modal-field">
+                        <label for="appRoleInput">Job Role *</label>
+                        <input type="text" id="appRoleInput" maxlength="150" placeholder="e.g. Software Engineer Intern" required>
+                    </div>
+                </div>
+
+                <div class="modal-form-grid">
+                    <div class="modal-field">
+                        <label for="appTypeInput">Job Type *</label>
+                        <select id="appTypeInput" required>
+                            <option value="Internship">Internship</option>
+                            <option value="Full-Time">Full-Time</option>
+                            <option value="Co-op">Co-op</option>
+                            <option value="Part-Time">Part-Time</option>
+                        </select>
+                    </div>
+                    <div class="modal-field">
+                        <label for="appDateInput">Application Date *</label>
+                        <input type="date" id="appDateInput" required>
+                    </div>
+                </div>
+
+                <div class="modal-form-grid">
+                    <div class="modal-field">
+                        <label for="appStatusInput">Application Status *</label>
+                        <select id="appStatusInput" required>
+                            <option value="Applied">Applied</option>
+                            <option value="Interview">Interview</option>
+                            <option value="Offer">Offer</option>
+                            <option value="Rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div class="modal-field">
+                        <label for="appLinkInput">Job Posting Link</label>
+                        <input type="url" id="appLinkInput" maxlength="500" placeholder="https://careers.example.com/job">
+                    </div>
+                </div>
+
+                <div class="modal-field">
+                    <label for="appDescInput">Job Description / Notes</label>
+                    <textarea id="appDescInput" rows="3" placeholder="Key requirements, referral details, or salary range..."></textarea>
+                </div>
+
+                <div class="ui-modal-footer">
+                    <button type="button" class="btn-ghost-sm" data-close-modal="applicationModal">Cancel</button>
+                    <button type="submit" id="appSubmitBtn" class="btn-primary-glow">Save Application</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 2: APPLICATION DETAILS VIEW
+         ========================================================= -->
+    <div id="applicationDetailModal" class="ui-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="detailModalTitle">
+        <div class="ui-modal">
+            <div class="ui-modal-header">
+                <h3 id="detailModalTitle" class="ui-modal-title">Application Details</h3>
+                <button type="button" class="btn-card-action" data-close-modal="applicationDetailModal" aria-label="Close modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div id="applicationDetailBody" class="detail-body"></div>
+
+            <div class="ui-modal-footer">
+                <button type="button" class="btn-ghost-sm" data-close-modal="applicationDetailModal">Close</button>
+                <button type="button" id="detailEditBtn" class="btn-primary-glow">Edit Application</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 3: SCHEDULE / EDIT INTERVIEW
+         ========================================================= -->
+    <div id="interviewModal" class="ui-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="intModalTitle">
+        <div class="ui-modal ui-modal-lg">
+            <div class="ui-modal-header">
+                <h3 id="intModalTitle" class="ui-modal-title">Schedule Interview</h3>
+                <button type="button" class="btn-card-action" data-close-modal="interviewModal" aria-label="Close modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div id="intModalError" class="modal-error-banner" hidden></div>
+
+            <form id="interviewForm" class="ui-modal-form">
+                <input type="hidden" id="intFormId" value="">
+
+                <div class="modal-field">
+                    <label for="intAppSelect">Linked Application (Optional)</label>
+                    <select id="intAppSelect">
+                        <option value="">Standalone / Enter Company &amp; Role Manually</option>
+                    </select>
+                </div>
+
+                <div id="intManualFields" class="modal-form-grid">
+                    <div class="modal-field">
+                        <label for="intCompanyInput">Company Name</label>
+                        <input type="text" id="intCompanyInput" maxlength="150" placeholder="e.g. CloudScale Systems">
+                    </div>
+                    <div class="modal-field">
+                        <label for="intRoleInput">Job Role</label>
+                        <input type="text" id="intRoleInput" maxlength="150" placeholder="e.g. Backend Intern">
+                    </div>
+                </div>
+
+                <div class="modal-form-grid">
+                    <div class="modal-field">
+                        <label for="intDateInput">Interview Date *</label>
+                        <input type="date" id="intDateInput" required>
+                    </div>
+                    <div class="modal-field">
+                        <label for="intTimeInput">Interview Time *</label>
+                        <input type="time" id="intTimeInput" required>
+                    </div>
+                </div>
+
+                <div class="modal-form-grid">
+                    <div class="modal-field">
+                        <label for="intTypeInput">Interview Round / Type *</label>
+                        <input type="text" id="intTypeInput" maxlength="80" placeholder="e.g. Technical Round 1" required>
+                    </div>
+                    <div class="modal-field">
+                        <label for="intStatusInput">Interview Status *</label>
+                        <select id="intStatusInput" required>
+                            <option value="Scheduled">Scheduled</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-field">
+                    <label for="intNotesInput">Notes / Meeting Link</label>
+                    <textarea id="intNotesInput" rows="3" placeholder="Meeting URL, interviewer name, or topics to revise..."></textarea>
+                </div>
+
+                <div class="ui-modal-footer">
+                    <button type="button" class="btn-ghost-sm" data-close-modal="interviewModal">Cancel</button>
+                    <button type="submit" id="intSubmitBtn" class="btn-primary-glow">Save Interview</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 4: UPDATE STUDENT PROFILE
+         ========================================================= -->
+    <div id="profileModal" class="ui-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+        <div class="ui-modal">
+            <div class="ui-modal-header">
+                <h3 id="profileModalTitle" class="ui-modal-title">Update Student Profile</h3>
+                <button type="button" class="btn-card-action" data-close-modal="profileModal" aria-label="Close modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <div id="profileModalError" class="modal-error-banner" hidden></div>
+
+            <form id="profileForm" class="ui-modal-form">
+                <div class="modal-field">
+                    <label for="profileEmailInput">Email Address (Read-only)</label>
+                    <input type="email" id="profileEmailInput" value="{{ profile.email }}" disabled>
+                </div>
+                <div class="modal-field">
+                    <label for="profileNameInput">Full Name *</label>
+                    <input type="text" id="profileNameInput" maxlength="100" value="{{ profile.full_name }}" required>
+                </div>
+                <div class="modal-field">
+                    <label for="profileCollegeInput">College Name</label>
+                    <input type="text" id="profileCollegeInput" maxlength="150" value="{{ profile.college_name }}">
+                </div>
+                <div class="modal-field">
+                    <label for="profileDeptInput">Department</label>
+                    <input type="text" id="profileDeptInput" maxlength="100" value="{{ profile.department }}">
+                </div>
+
+                <div class="ui-modal-footer">
+                    <button type="button" class="btn-ghost-sm" data-close-modal="profileModal">Cancel</button>
+                    <button type="submit" class="btn-primary-glow">Save Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODAL 5: DELETE CONFIRMATION
+         ========================================================= -->
+    <div id="deleteConfirmModal" class="ui-modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+        <div class="ui-modal">
+            <div class="ui-modal-header">
+                <h3 id="deleteModalTitle" class="ui-modal-title">Confirm Deletion</h3>
+                <button type="button" class="btn-card-action" data-close-modal="deleteConfirmModal" aria-label="Close modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <p id="deleteModalMessage" class="detail-desc">Are you sure you want to delete this item?</p>
+            <div class="ui-modal-footer">
+                <button type="button" class="btn-ghost-sm" data-close-modal="deleteConfirmModal">Cancel</button>
+                <button type="button" id="confirmDeleteBtn" class="btn-danger-glow">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST FEEDBACK STACK -->
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+</body>
+</html>

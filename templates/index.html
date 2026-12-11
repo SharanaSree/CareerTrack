@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CareerTrack is a smart job and internship management platform built for students to track applications, manage interviews, and visualize career progress.">
+    <title>CareerTrack — Smart Job &amp; Internship Management Platform</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Flask Static CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Accessible Skip Link -->
+    <a class="skip-link" href="#home">Skip to main content</a>
+
+    <!-- =========================================================
+         A. NAVIGATION BAR
+         ========================================================= -->
+
+    <header class="navbar">
+        <div class="container navbar-inner">
+
+            <!-- Brand Logo -->
+            <a href="#home" class="brand" aria-label="CareerTrack Home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="brandGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#A855F7" />
+                                <stop offset="100%" stop-color="#38BDF8" />
+                            </linearGradient>
+                        </defs>
+
+                        <rect x="2" y="2" width="20" height="20" rx="6"
+                            fill="url(#brandGrad)" fill-opacity="0.18"
+                            stroke="url(#brandGrad)" stroke-width="1.6" />
+
+                        <path d="M7 15.5L10.5 12L13 14L17 8.5"
+                            stroke="url(#brandGrad)" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+
+                        <path d="M14 8.5H17V11.5"
+                            stroke="url(#brandGrad)" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </span>
+
+                <span class="brand-name">CareerTrack</span>
+            </a>
+
+            <!-- Mobile Navigation -->
+            <input type="checkbox" id="nav-toggle" class="nav-toggle"
+                aria-label="Toggle navigation menu">
+
+            <label for="nav-toggle" class="nav-toggle-label" aria-hidden="true">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </label>
+
+            <!-- Navigation Links -->
+            <nav class="nav-menu" aria-label="Primary Navigation">
+
+                <ul class="nav-links">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#features" class="nav-link">Features</a></li>
+                    <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('register') }}">Register</a>
+                </div>
+
+            </nav>
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- =========================================================
+             B. HERO SECTION
+             ========================================================= -->
+
+        <section id="home" class="hero">
+
+            <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
+            <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
+
+            <div class="container hero-grid">
+
+                <div class="hero-content">
+
+                    <div class="hero-badge">
+                        <span class="badge-dot" aria-hidden="true"></span>
+                        Built for Ambitious Students
+                    </div>
+
+                    <h1 class="hero-title">
+                        Your Career Journey,<br>
+                        <span class="gradient-text">Organized in One Place.</span>
+                    </h1>
+
+                    <p class="hero-subtitle">
+                        Track your job applications, manage internships, prepare for interviews and take control of your career journey with CareerTrack.
+                    </p>
+
+                    <div class="hero-cta">
+
+                        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+                            Get Started
+
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M5 12H19M19 12L13 6M19 12L13 18"
+                                    stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </a>
+
+                        <a href="#features" class="btn btn-secondary btn-lg">
+                            Explore Features
+                        </a>
+
+                    </div>
+
+                    <div class="hero-meta" aria-label="Platform highlights">
+
+                        <div class="meta-item">
+                            <span class="meta-check" aria-hidden="true">&#10003;</span>
+                            Internship &amp; Job Tracker
+                        </div>
+
+                        <div class="meta-item">
+                            <span class="meta-check" aria-hidden="true">&#10003;</span>
+                            Interview Reminders
+                        </div>
+
+                        <div class="meta-item">
+                            <span class="meta-check" aria-hidden="true">&#10003;</span>
+                            Visual Progress Stats
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- 3D Dashboard Visual -->
+
+                <div class="hero-visual" aria-hidden="true">
+
+                    <div class="orb orb-purple"></div>
+                    <div class="orb orb-blue"></div>
+                    <div class="ring-3d"></div>
+
+                    <div class="dashboard-preview">
+
+                        <div class="preview-header">
+
+                            <div class="window-dots">
+                                <span class="dot-red"></span>
+                                <span class="dot-yellow"></span>
+                                <span class="dot-green"></span>
+                            </div>
+
+                            <span class="preview-title">CareerTrack Workspace</span>
+                            <span class="preview-pill">Active Cycle</span>
+
+                        </div>
+
+
+                        <div class="preview-stats">
+
+                            <div class="stat-box">
+                                <span class="stat-value">18</span>
+                                <span class="stat-label">Applied</span>
+                            </div>
+
+                            <div class="stat-box">
+                                <span class="stat-value">5</span>
+                                <span class="stat-label">Interviews</span>
+                            </div>
+
+                            <div class="stat-box">
+                                <span class="stat-value">2</span>
+                                <span class="stat-label">Selected</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="preview-list">
+
+                            <div class="app-row">
+                                <div class="app-info">
+                                    <span class="app-role">Software Engineer Intern</span>
+                                    <span class="app-company">CloudScale Systems &middot; Bengaluru</span>
+                                </div>
+
+                                <span class="status-badge status-interview">Interview</span>
+                            </div>
+
+
+                            <div class="app-row">
+                                <div class="app-info">
+                                    <span class="app-role">Backend Developer Intern</span>
+                                    <span class="app-company">NexaLabs &middot; Remote</span>
+                                </div>
+
+                                <span class="status-badge status-applied">Applied</span>
+                            </div>
+
+
+                            <div class="app-row">
+                                <div class="app-info">
+                                    <span class="app-role">Full Stack Trainee</span>
+                                    <span class="app-company">Vertex Data &middot; Hyderabad</span>
+                                </div>
+
+                                <span class="status-badge status-offer">Selected</span>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Floating Interview Card -->
+
+                    <div class="floating-card floating-interview">
+
+                        <div class="floating-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="4" width="18" height="17" rx="3"
+                                    stroke="currentColor" stroke-width="1.8" />
+
+                                <path d="M8 2V6M16 2V6M3 10H21"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+
+                                <circle cx="12" cy="15" r="1.5" fill="currentColor" />
+                            </svg>
+                        </div>
+
+                        <div>
+                            <span class="floating-label">Next Interview</span>
+                            <strong class="floating-value">Tomorrow, 10:30 AM</strong>
+                            <span class="floating-sub">Technical Round &middot; CloudScale</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Floating Progress Card -->
+
+                    <div class="floating-card floating-progress">
+
+                        <svg class="progress-ring" width="54" height="54" viewBox="0 0 54 54">
+
+                            <defs>
+                                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#A855F7" />
+                                    <stop offset="100%" stop-color="#38BDF8" />
+                                </linearGradient>
+                            </defs>
+
+                            <circle class="progress-ring-bg" cx="27" cy="27" r="22" />
+                            <circle class="progress-ring-fill" cx="27" cy="27" r="22" />
+
+                            <text class="progress-ring-text" x="27" y="31" text-anchor="middle">78%</text>
+
+                        </svg>
+
+                        <div>
+                            <span class="floating-label">Semester Goal</span>
+                            <strong class="floating-value">On Track</strong>
+                            <span class="floating-sub">+4 applications this week</span>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =========================================================
+             C. ABOUT SECTION
+             ========================================================= -->
+
+        <section id="about" class="section section-alt">
+
+            <div class="container about-grid">
+
+                <!-- About Visual -->
+
+                <div class="about-visual" aria-hidden="true">
+
+                    <div class="about-panel">
+
+                        <div class="about-panel-header">
+
+                            <div>
+                                <span class="panel-eyebrow">Pipeline Overview</span>
+                                <h3 class="panel-heading">Spring Internship Drive</h3>
+                            </div>
+
+                            <span class="preview-pill">Live Summary</span>
+
+                        </div>
+
+
+                        <div class="about-bars">
+
+                            <div class="bar-group">
+
+                                <div class="bar-label-row">
+                                    <span>Applied</span>
+                                    <span>18 roles</span>
+                                </div>
+
+                                <div class="bar-track">
+                                    <div class="bar-fill bar-fill-blue"></div>
+                                </div>
+
+                            </div>
+
+
+                            <div class="bar-group">
+
+                                <div class="bar-label-row">
+                                    <span>Interview Stage</span>
+                                    <span>5 roles</span>
+                                </div>
+
+                                <div class="bar-track">
+                                    <div class="bar-fill bar-fill-purple"></div>
+                                </div>
+
+                            </div>
+
+
+                            <div class="bar-group">
+
+                                <div class="bar-label-row">
+                                    <span>Selected</span>
+                                    <span>2 offers</span>
+                                </div>
+
+                                <div class="bar-track">
+                                    <div class="bar-fill bar-fill-cyan"></div>
+                                </div>
+
+                            </div>
+
+
+                            <div class="bar-group">
+
+                                <div class="bar-label-row">
+                                    <span>Archived / Rejected</span>
+                                    <span>4 roles</span>
+                                </div>
+
+                                <div class="bar-track">
+                                    <div class="bar-fill bar-fill-muted"></div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="about-schedule">
+
+                            <div class="schedule-item">
+                                <span class="schedule-dot schedule-dot-purple"></span>
+                                <span class="schedule-text">System Design Prep &middot; Thu 4:00 PM</span>
+                            </div>
+
+                            <div class="schedule-item">
+                                <span class="schedule-dot schedule-dot-blue"></span>
+                                <span class="schedule-text">HR Screening Call &middot; Fri 11:30 AM</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+
+
+                <!-- About Content -->
+
+                <div class="about-content">
+
+                    <span class="section-tag">Why CareerTrack</span>
+
+                    <h2 class="section-title">Your Career, Without the Chaos.</h2>
+
+                    <p class="about-text">
+                        Applying for internships and graduate roles often means juggling scattered spreadsheets, buried confirmation emails, and forgotten interview links.
+                    </p>
+
+                    <p class="about-text">
+                        CareerTrack brings structure to your search. Organize every job and internship application, monitor real-time status updates, and keep upcoming interview schedules right where you need them.
+                    </p>
+
+
+                    <ul class="about-highlights">
+
+                        <li class="highlight-item">
+
+                            <span class="highlight-icon" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                    <path d="M20 6L9 17L4 12"
+                                        stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+
+                            <div>
+                                <strong>Built for Students &amp; Freshers</strong>
+                                <p>Designed around campus placements, summer internships, and off-campus drives.</p>
+                            </div>
+
+                        </li>
+
+
+                        <li class="highlight-item">
+
+                            <span class="highlight-icon" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                    <path d="M20 6L9 17L4 12"
+                                        stroke="currentColor" stroke-width="2.2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </span>
+
+                            <div>
+                                <strong>Zero Spreadsheet Clutter</strong>
+                                <p>Replace messy tabs with a focused, searchable career command center.</p>
+                            </div>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================================
+             D. FEATURES SECTION
+             ========================================================= -->
+
+        <section id="features" class="section">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <span class="section-tag">Core Capabilities</span>
+
+                    <h2 class="section-title">
+                        Everything You Need to Stay Career-Ready.
+                    </h2>
+
+                    <p class="section-subtitle">
+                        Purpose-built tools to take you from your first internship application to your final offer.
+                    </p>
+
+                </div>
+
+
+                <div class="features-grid">
+
+                    <!-- Feature 1 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="4" width="18" height="16" rx="3"
+                                    stroke="currentColor" stroke-width="1.8" />
+
+                                <path d="M8 9H16M8 13H13"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+
+                        <h3 class="feature-title">Application Tracking</h3>
+
+                        <p class="feature-desc">
+                            Manage job and internship applications in one place.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Feature 2 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M4 7H14M4 12H20M4 17H11"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+
+                                <circle cx="18" cy="7" r="2.5"
+                                    stroke="currentColor" stroke-width="1.8" />
+
+                                <circle cx="15" cy="17" r="2.5"
+                                    stroke="currentColor" stroke-width="1.8" />
+                            </svg>
+                        </div>
+
+                        <h3 class="feature-title">Status Management</h3>
+
+                        <p class="feature-desc">
+                            Monitor applications from Applied to Interview, Selected or Rejected.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Feature 3 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M18 8A6 6 0 0 0 6 8C6 15 3 17 3 17H21C21 17 18 15 18 8Z"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+
+                                <path d="M13.73 21A2 2 0 0 1 10.27 21"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+
+                        <h3 class="feature-title">Interview Reminders</h3>
+
+                        <p class="feature-desc">
+                            Keep track of upcoming interviews and schedules.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Feature 4 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <rect x="3" y="3" width="8" height="8" rx="2"
+                                    stroke="currentColor" stroke-width="1.8" />
+
+                                <rect x="13" y="3" width="8" height="5" rx="2"
+                                    stroke="currentColor" stroke-width="1.8" />
+
+                                <rect x="13" y="10" width="8" height="11" rx="2"
+                                    stroke="currentColor" stroke-width="1.8" />
+
+                                <rect x="3" y="13" width="8" height="8" rx="2"
+                                    stroke="currentColor" stroke-width="1.8" />
+                            </svg>
+                        </div>
+
+                        <h3 class="feature-title">Smart Dashboard</h3>
+
+                        <p class="feature-desc">
+                            View application statistics and recent activities.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Feature 5 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="11" cy="11" r="7"
+                                    stroke="currentColor" stroke-width="1.8" />
+
+                                <path d="M20 20L16.2 16.2"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+
+                        <h3 class="feature-title">Search &amp; Filters</h3>
+
+                        <p class="feature-desc">
+                            Find applications by company, role, location or status.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Feature 6 -->
+
+                    <article class="feature-card">
+
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M4 19V13M10 19V9M16 19V5M21 19H3"
+                                    stroke="currentColor" stroke-width="1.8"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </div>
+
+                        <h3 class="feature-title">Career Analytics</h3>
+
+                        <p class="feature-desc">
+                            Understand your application progress through visual statistics.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================================
+             E. HOW IT WORKS SECTION
+             ========================================================= -->
+
+        <section id="how-it-works" class="section section-alt">
+
+            <div class="container">
+
+                <div class="section-header">
+
+                    <span class="section-tag">Simple Workflow</span>
+
+                    <h2 class="section-title">
+                        Three Steps to Take Control of Your Career.
+                    </h2>
+
+                    <p class="section-subtitle">
+                        Go from scattered notes to an organized job search in just a few minutes.
+                    </p>
+
+                </div>
+
+
+                <div class="steps-grid">
+
+                    <!-- Step 1 -->
+
+                    <article class="step-card">
+
+                        <div class="step-number">01</div>
+
+                        <h3 class="step-title">Step 1: Create Your Account.</h3>
+
+                        <p class="step-desc">
+                            Sign up for your personalized student workspace and keep all your career goals in one secure place.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Step 2 -->
+
+                    <article class="step-card">
+
+                        <div class="step-number">02</div>
+
+                        <h3 class="step-title">Step 2: Add Your Applications.</h3>
+
+                        <p class="step-desc">
+                            Save every job and internship role you apply to with company names, locations, and interview dates.
+                        </p>
+
+                    </article>
+
+
+                    <!-- Step 3 -->
+
+                    <article class="step-card">
+
+                        <div class="step-number">03</div>
+
+                        <h3 class="step-title">Step 3: Track Your Progress.</h3>
+
+                        <p class="step-desc">
+                            Update application statuses, stay ready for upcoming interviews, and monitor your progress with analytics.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- =========================================================
+             F. FINAL CALL-TO-ACTION SECTION
+             ========================================================= -->
+
+        <section id="cta" class="section cta-section">
+
+            <div class="container">
+
+                <div class="cta-card">
+
+                    <div class="cta-glow" aria-hidden="true"></div>
+
+                    <span class="section-tag">Start Today</span>
+
+                    <h2 class="cta-title">
+                        Your Next Opportunity Starts Here.
+                    </h2>
+
+                    <p class="cta-subtitle">
+                        Stay organized, track your progress and move closer to your career goals.
+                    </p>
+
+                    <div class="cta-actions">
+
+                        <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg">
+
+                            Get Started
+
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M5 12H19M19 12L13 6M19 12L13 18"
+                                    stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- =========================================================
+         G. FOOTER
+         ========================================================= -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <!-- Brand & Description -->
+
+                <div class="footer-brand">
+
+                    <a href="#home" class="brand" aria-label="CareerTrack Home">
+
+                        <span class="brand-mark" aria-hidden="true">
+
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+                                <defs>
+                                    <linearGradient id="footerBrandGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#A855F7" />
+                                        <stop offset="100%" stop-color="#38BDF8" />
+                                    </linearGradient>
+                                </defs>
+
+                                <rect x="2" y="2" width="20" height="20" rx="6"
+                                    fill="url(#footerBrandGrad)" fill-opacity="0.18"
+                                    stroke="url(#footerBrandGrad)" stroke-width="1.6" />
+
+                                <path d="M7 15.5L10.5 12L13 14L17 8.5"
+                                    stroke="url(#footerBrandGrad)" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+
+                                <path d="M14 8.5H17V11.5"
+                                    stroke="url(#footerBrandGrad)" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+
+                            </svg>
+
+                        </span>
+
+                        <span class="brand-name">CareerTrack</span>
+
+                    </a>
+
+
+                    <p class="footer-desc">
+                        Smart Job &amp; Internship Management Platform helping students organize applications, prepare for interviews, and track career milestones.
+                    </p>
+
+                </div>
+
+
+                <!-- Navigation Links -->
+
+                <div class="footer-col">
+
+                    <h3 class="footer-heading">Navigation</h3>
+
+                    <ul class="footer-links">
+
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Account Links -->
+
+                <div class="footer-col">
+
+                    <h3 class="footer-heading">Account</h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="{{ url_for('login') }}">
+                                Student Login
+                            </a>
+                        </li>
+
+                        <!-- Corrected Register Link -->
+                        <li>
+                            <a href="{{ url_for('register') }}">Register</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Contact Section -->
+
+                <div class="footer-col">
+
+                    <h3 class="footer-heading">Contact</h3>
+
+                    <ul class="footer-links">
+
+                        <li>
+                            <a href="mailto:hello@careertrack.example">
+                                hello@careertrack.example
+                            </a>
+                        </li>
+
+                        <li class="footer-placeholder">
+                            Student Support &middot; Campus Edition
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <!-- Footer Bottom -->
+
+            <div class="footer-bottom">
+
+                <p>&copy; 2026 CareerTrack. All rights reserved.</p>
+
+                <p class="footer-note">
+                    Designed for Computer Science &amp; University Job Seekers
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+</body>
+</html>
