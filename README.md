@@ -448,3 +448,18 @@ All mutating API requests (`POST`, `PUT`, `DELETE`) require the `X-CSRF-Token` h
 - Export applications and interview schedules to CSV / ICS calendar files.
 - Automated email or browser reminder notifications before scheduled interviews.
 - Resume version attachment tracking per application.
+
+
+## 📸 Project Screenshots
+
+### 1. Student Dashboard
+![CareerTrack Dashboard](screenshots/dashboard.png)
+
+### 2. Landing Page
+![CareerTrack Landing Page](screenshots/landing.png)
+
+### 3. Login Page
+![CareerTrack Login Page](screenshots/login.png)
+
+### 4. Module
+![CareerTrack Module](screenshots/module.png)
