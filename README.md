@@ -450,7 +450,7 @@ All mutating API requests (`POST`, `PUT`, `DELETE`) require the `X-CSRF-Token` h
 - Resume version attachment tracking per application.
 
 
-## 📸 Project Screenshots
+## Project Screenshots
 
 ### 1. Student Dashboard
 ![CareerTrack Dashboard](screenshots/dashboard.png)
