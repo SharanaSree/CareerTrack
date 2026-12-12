@@ -11,7 +11,7 @@ import os
 from dotenv import load_dotenv
 
 # Load private environment variables from the project's .env file.
-load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"), override=True)
+load_dotenv(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env"), override=False)
 
 app = Flask(__name__)
 
